@@ -1,5 +1,6 @@
 package io.github.kotlinmania.memchr.memmem
 
+import io.github.kotlinmania.memchr.arch.all.normalizeUByteList
 import io.github.kotlinmania.memchr.arch.all.packedpair.DefaultFrequencyRank
 import io.github.kotlinmania.memchr.arch.all.packedpair.HeuristicFrequencyRank
 import io.github.kotlinmania.memchr.cow.CowBytes
@@ -76,7 +77,7 @@ public class FindIter(
     public companion object {
         internal fun new(haystack: List<UByte>, finder: Finder): FindIter {
             val prestate = PrefilterState.new()
-            return FindIter(haystack = haystack, prestate = prestate, finder = finder, pos = 0)
+            return FindIter(haystack = haystack.normalizeUByteList(), prestate = prestate, finder = finder, pos = 0)
         }
     }
 }
@@ -126,8 +127,9 @@ public class FindRevIter(
 
     public companion object {
         internal fun new(haystack: List<UByte>, finder: FinderRev): FindRevIter {
-            val pos = haystack.size
-            return FindRevIter(haystack = haystack, finder = finder, pos = pos)
+            val h = haystack.normalizeUByteList()
+            val pos = h.size
+            return FindRevIter(haystack = h, finder = finder, pos = pos)
         }
     }
 }
@@ -139,9 +141,9 @@ public class FindRevIter(
  * searcher that can be used to search haystacks without the overhead of
  * constructing the searcher in the first place.
  */
-public class Finder(
-    public var needle: CowBytes,
-    public var searcher: Searcher,
+public class Finder internal constructor(
+    internal var needle: CowBytes,
+    internal var searcher: Searcher,
 ) {
     /**
      * Returns the index of the first occurrence of this needle in the given
@@ -159,7 +161,7 @@ public class Finder(
     public fun find(haystack: List<UByte>): Int? {
         val prestate = PrefilterState.new()
         val needle = this.needle.asSlice()
-        return this.searcher.find(prestate, haystack, needle)
+        return this.searcher.find(prestate, haystack.normalizeUByteList(), needle)
     }
 
     /**
@@ -198,16 +200,16 @@ public class Finder(
 /**
  * A single substring reverse searcher fixed to a particular needle.
  */
-public class FinderRev(
-    public var needle: CowBytes,
-    public var searcher: SearcherRev,
+public class FinderRev internal constructor(
+    internal var needle: CowBytes,
+    internal var searcher: SearcherRev,
 ) {
     /**
      * Returns the index of the last occurrence of this needle in the given
      * haystack.
      */
     public fun rfind(haystack: List<UByte>): Int? =
-        this.searcher.rfind(haystack, this.needle.asSlice())
+        this.searcher.rfind(haystack.normalizeUByteList(), this.needle.asSlice())
 
     /**
      * Returns a reverse iterator over all occurrences of a substring in a
@@ -273,7 +275,7 @@ public class FinderBuilder(
      * [HeuristicFrequencyRank] for more details.
      */
     public fun buildForwardWithRanker(ranker: HeuristicFrequencyRank, needle: List<UByte>): Finder {
-        val needle1 = needle
+        val needle1 = needle.normalizeUByteList()
         return Finder(
             needle = CowBytes.new(needle1),
             searcher = Searcher.new(this.prefilter, ranker, needle1),
@@ -289,7 +291,7 @@ public class FinderBuilder(
         ranker: HeuristicFrequencyRank,
         needle: List<UByte>,
     ): Finder {
-        val needle1 = needle
+        val needle1 = needle.normalizeUByteList()
         val searcher = Searcher.new(this.prefilter, ranker, needle1)
         return Finder(needle = CowBytes.newOwned(needle1), searcher = searcher)
     }
@@ -299,7 +301,7 @@ public class FinderBuilder(
      * settings.
      */
     public fun buildReverse(needle: List<UByte>): FinderRev {
-        val needle1 = needle
+        val needle1 = needle.normalizeUByteList()
         return FinderRev(needle = CowBytes.new(needle1), searcher = SearcherRev.new(needle1))
     }
 
@@ -308,7 +310,7 @@ public class FinderBuilder(
      * settings.
      */
     public fun buildReverseOwned(needle: List<UByte>): FinderRev {
-        val needle1 = needle
+        val needle1 = needle.normalizeUByteList()
         val searcher = SearcherRev.new(needle1)
         return FinderRev(needle = CowBytes.newOwned(needle1), searcher = searcher)
     }

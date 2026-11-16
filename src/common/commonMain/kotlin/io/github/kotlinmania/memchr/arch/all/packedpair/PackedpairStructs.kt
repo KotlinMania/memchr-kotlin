@@ -1,5 +1,6 @@
 package io.github.kotlinmania.memchr.arch.all.packedpair
 
+import io.github.kotlinmania.memchr.arch.all.normalizeUByteList
 import io.github.kotlinmania.memchr.arch.all.packedpair.defaultrank.RANK
 import io.github.kotlinmania.memchr.memchr.memchr
 
@@ -20,10 +21,10 @@ import io.github.kotlinmania.memchr.memchr.memchr
  * "packed pair" prefilter, but this can be a useful fallback when the
  * architecture independent routines are unavailable.
  */
-public class Finder(
-    public var pair: Pair,
-    public var byte1: UByte,
-    public var byte2: UByte,
+public class Finder internal constructor(
+    internal var pair: Pair,
+    internal var byte1: UByte,
+    internal var byte2: UByte,
 ) {
     internal fun clone(): Finder = Finder(pair = pair.clone(), byte1 = byte1, byte2 = byte2)
 
@@ -34,11 +35,12 @@ public class Finder(
      * begin in the haystack is returned.
      */
     public fun findPrefilter(haystack: List<UByte>): Int? {
+        val h = haystack.normalizeUByteList()
         var i = 0
         val index1 = this.pair.index1().toInt()
         val index2 = this.pair.index2().toInt()
         while (true) {
-            val foundRel = memchr(this.byte1, haystack.subList(i, haystack.size)) ?: return null
+            val foundRel = memchr(this.byte1, h.subList(i, h.size)) ?: return null
             i += foundRel
             val found = i
             i += 1
@@ -55,7 +57,7 @@ public class Finder(
                     .takeIf { it in 0L..Int.MAX_VALUE.toLong() }
                     ?.toInt()
                     ?: continue
-            val b2 = haystack.getOrNull(aligned2)
+            val b2 = h.getOrNull(aligned2)
             if (b2 == null || b2 != this.byte2) {
                 continue
             }
@@ -90,8 +92,9 @@ public class Finder(
          * bytes is used as a predicate.
          */
         public fun withPair(needle: List<UByte>, pair: Pair): Finder? {
-            val byte1 = needle[pair.index1().toInt()]
-            val byte2 = needle[pair.index2().toInt()]
+            val n = needle.normalizeUByteList()
+            val byte1 = n[pair.index1().toInt()]
+            val byte2 = n[pair.index2().toInt()]
             return Finder(pair = pair, byte1 = byte1, byte2 = byte2)
         }
     }
@@ -121,9 +124,9 @@ public class Finder(
  * the pair and not equal, it follows that a pair can only be constructed for
  * needles with length at least 2.
  */
-public class Pair(
-    public var index1: UByte,
-    public var index2: UByte,
+public class Pair internal constructor(
+    internal var index1: UByte,
+    internal var index2: UByte,
 ) {
     internal fun clone(): Pair = Pair(index1 = index1, index2 = index2)
 
@@ -161,12 +164,13 @@ public class Pair(
          * short), then `null` is returned.
          */
         public fun withRanker(needle: List<UByte>, ranker: HeuristicFrequencyRank): Pair? {
-            if (needle.size <= 1) {
+            val n = needle.normalizeUByteList()
+            if (n.size <= 1) {
                 return null
             }
-            var rare1 = needle[0]
+            var rare1 = n[0]
             var index1 = 0
-            var rare2 = needle[1]
+            var rare2 = n[1]
             var index2 = 1
             if (ranker.rank(rare2) < ranker.rank(rare1)) {
                 val tRare = rare1
@@ -176,9 +180,9 @@ public class Pair(
                 index1 = index2
                 index2 = tIndex
             }
-            val limit = minOf(needle.size, UByte.MAX_VALUE.toInt())
+            val limit = minOf(n.size, UByte.MAX_VALUE.toInt())
             for (i in 2 until limit) {
-                val b = needle[i]
+                val b = n[i]
                 if (ranker.rank(b) < ranker.rank(rare1)) {
                     rare2 = rare1
                     index2 = index1

@@ -1,6 +1,8 @@
 // port-lint: source arch/all/shiftor.rs
 package io.github.kotlinmania.memchr.arch.all.shiftor
 
+import io.github.kotlinmania.memchr.arch.all.normalizeUByteList
+
 // An implementation of the [Shift-Or substring search algorithm][shiftor].
 //
 // [shiftor]: https://en.wikipedia.org/wiki/BitapAlgorithm
@@ -41,10 +43,11 @@ public class Finder(
         if (this.needleLen == 0) {
             return 0
         }
+        val h = haystack.normalizeUByteList()
         var result: UShort = 1u.toUShort().inv()
         val matchBit: UInt = 1u shl this.needleLen
-        for (i in haystack.indices) {
-            val byte = haystack[i]
+        for (i in h.indices) {
+            val byte = h[i]
             result = result or this.masks[byte.toInt()]
             result = (result.toUInt() shl 1).toUShort()
             if ((result.toUInt() and matchBit) == 0u) {
@@ -63,14 +66,15 @@ public class Finder(
          * The needle may be empty. The empty needle matches at every byte offset.
          */
         public fun new(needle: List<UByte>): Finder? {
-            val needleLen = needle.size
+            val n = needle.normalizeUByteList()
+            val needleLen = n.size
             if (needleLen > Finder.MAX_NEEDLE_LEN) {
                 return null
             }
             val initialMask = 0u.toUShort().inv()
             val searcher = Finder(masks = MutableList(256) { initialMask }, needleLen = needleLen)
-            for (i in needle.indices) {
-                val idx = needle[i].toInt()
+            for (i in n.indices) {
+                val idx = n[i].toInt()
                 searcher.masks[idx] = searcher.masks[idx] and (1u shl i).toUShort().inv()
             }
             return searcher

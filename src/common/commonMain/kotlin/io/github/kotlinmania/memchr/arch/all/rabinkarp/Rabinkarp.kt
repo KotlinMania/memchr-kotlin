@@ -2,6 +2,7 @@
 package io.github.kotlinmania.memchr.arch.all.rabinkarp
 
 import io.github.kotlinmania.memchr.arch.all.isEqual
+import io.github.kotlinmania.memchr.arch.all.normalizeUByteList
 
 // An implementation of the [Rabin-Karp substring search algorithm][rabinkarp].
 //
@@ -58,22 +59,24 @@ public class Finder(
      * for non-empty haystacks, the maximum value is `haystack.size - 1`.
      */
     public fun find(haystack: List<UByte>, needle: List<UByte>): Int? {
-        val hlen = haystack.size
-        val nlen = needle.size
+        val h = haystack.normalizeUByteList()
+        val n = needle.normalizeUByteList()
+        val hlen = h.size
+        val nlen = n.size
         if (nlen > hlen) {
             return null
         }
         var cur = 0
         val end = hlen - nlen
-        val curHash = Hash.forward(haystack, cur, cur + nlen)
+        val curHash = Hash.forward(h, cur, cur + nlen)
         while (true) {
-            if (this.hash == curHash && isEqual(haystack.subList(cur, cur + nlen), needle)) {
+            if (this.hash == curHash && isEqual(h.subList(cur, cur + nlen), n)) {
                 return cur
             }
             if (cur >= end) {
                 return null
             }
-            curHash.roll(this, haystack[cur], haystack[cur + nlen])
+            curHash.roll(this, h[cur], h[cur + nlen])
             cur += 1
         }
     }
@@ -88,11 +91,12 @@ public class Finder(
          * this `Finder`.
          */
         public fun new(needle: List<UByte>): Finder {
+            val n = needle.normalizeUByteList()
             val s = Finder(hash = Hash.new(), hash2pow = 1u)
-            val firstByte = needle.firstOrNull() ?: return s
+            val firstByte = n.firstOrNull() ?: return s
             s.hash.add(firstByte)
-            for (i in 1 until needle.size) {
-                s.hash.add(needle[i])
+            for (i in 1 until n.size) {
+                s.hash.add(n[i])
                 s.hash2pow = s.hash2pow shl 1
             }
             return s
@@ -120,22 +124,24 @@ public class FinderRev(
      * for non-empty haystacks, the maximum value is `haystack.size - 1`.
      */
     public fun rfind(haystack: List<UByte>, needle: List<UByte>): Int? {
-        val hlen = haystack.size
-        val nlen = needle.size
+        val h = haystack.normalizeUByteList()
+        val n = needle.normalizeUByteList()
+        val hlen = h.size
+        val nlen = n.size
         if (nlen > hlen) {
             return null
         }
         var cur = hlen - nlen
-        val curHash = Hash.reverse(haystack, cur, cur + nlen)
+        val curHash = Hash.reverse(h, cur, cur + nlen)
         while (true) {
-            if (this.value.hash == curHash && isEqual(haystack.subList(cur, cur + nlen), needle)) {
+            if (this.value.hash == curHash && isEqual(h.subList(cur, cur + nlen), n)) {
                 return cur
             }
             if (cur <= 0) {
                 return null
             }
             cur -= 1
-            curHash.roll(this.value, haystack[cur + nlen], haystack[cur])
+            curHash.roll(this.value, h[cur + nlen], h[cur])
         }
     }
 
@@ -144,11 +150,12 @@ public class FinderRev(
          * Create a new Rabin-Karp reverse searcher for the given `needle`.
          */
         public fun new(needle: List<UByte>): FinderRev {
+            val n = needle.normalizeUByteList()
             val s = FinderRev(Finder(hash = Hash.new(), hash2pow = 1u))
-            val lastByte = needle.lastOrNull() ?: return s
+            val lastByte = n.lastOrNull() ?: return s
             s.value.hash.add(lastByte)
-            for (i in needle.size - 2 downTo 0) {
-                s.value.hash.add(needle[i])
+            for (i in n.size - 2 downTo 0) {
+                s.value.hash.add(n[i])
                 s.value.hash2pow = s.value.hash2pow shl 1
             }
             return s
@@ -208,10 +215,11 @@ public data class Hash(
          * Create a new hash from the bytes given for use in forward searches.
          */
         public fun forward(bytes: List<UByte>, start: Int, end: Int): Hash {
+            val bs = bytes.normalizeUByteList()
             val hash = Hash.new()
             var i = start
             while (i < end) {
-                hash.add(bytes[i])
+                hash.add(bs[i])
                 i += 1
             }
             return hash
@@ -221,11 +229,12 @@ public data class Hash(
          * Create a new hash from the bytes given for use in reverse searches.
          */
         public fun reverse(bytes: List<UByte>, start: Int, end: Int): Hash {
+            val bs = bytes.normalizeUByteList()
             val hash = Hash.new()
             var i = end
             while (start < i) {
                 i -= 1
-                hash.add(bytes[i])
+                hash.add(bs[i])
             }
             return hash
         }

@@ -1,5 +1,7 @@
 package io.github.kotlinmania.memchr.memmem
 
+import io.github.kotlinmania.memchr.arch.all.normalizeUByteList
+
 /**
  * Returns an iterator over all non-overlapping occurrences of a substring in
  * a haystack.
@@ -89,12 +91,15 @@ public fun rfindIter(haystack: List<UByte>, needle: List<UByte>): FindRevIter = 
  * check(null == memmem.find(haystack, "quux".encodeToByteArray()))
  * ```
  */
-public fun find(haystack: List<UByte>, needle: List<UByte>): Int? =
-    if (haystack.size < 64) {
-        io.github.kotlinmania.memchr.arch.all.rabinkarp.Finder.new(needle).find(haystack, needle)
+public fun find(haystack: List<UByte>, needle: List<UByte>): Int? {
+    val h = haystack.normalizeUByteList()
+    val n = needle.normalizeUByteList()
+    return if (h.size < 64) {
+        io.github.kotlinmania.memchr.arch.all.rabinkarp.Finder.new(n).find(h, n)
     } else {
-        Finder.new(needle).find(haystack)
+        Finder.new(n).find(h)
     }
+}
 
 /**
  * Returns the index of the last occurrence of the given needle.
@@ -126,9 +131,12 @@ public fun find(haystack: List<UByte>, needle: List<UByte>): Int? =
  * check(null == memmem.rfind(haystack, "quux".encodeToByteArray()))
  * ```
  */
-public fun rfind(haystack: List<UByte>, needle: List<UByte>): Int? =
-    if (haystack.size < 64) {
-        io.github.kotlinmania.memchr.arch.all.rabinkarp.FinderRev.new(needle).rfind(haystack, needle)
+public fun rfind(haystack: List<UByte>, needle: List<UByte>): Int? {
+    val h = haystack.normalizeUByteList()
+    val n = needle.normalizeUByteList()
+    return if (h.size < 64) {
+        io.github.kotlinmania.memchr.arch.all.rabinkarp.FinderRev.new(n).rfind(h, n)
     } else {
-        FinderRev.new(needle).rfind(haystack)
+        FinderRev.new(n).rfind(h)
     }
+}

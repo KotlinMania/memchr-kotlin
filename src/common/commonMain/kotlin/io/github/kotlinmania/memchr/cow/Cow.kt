@@ -1,6 +1,8 @@
 // port-lint: source cow.rs
 package io.github.kotlinmania.memchr.cow
 
+import io.github.kotlinmania.memchr.arch.all.normalizeUByteList
+
 /**
  * A specialized copy-on-write byte string.
  *
@@ -37,12 +39,12 @@ public class CowBytes(
         /**
          * Create a new borrowed CowBytes.
          */
-        internal fun new(bytes: List<UByte>): CowBytes = CowBytes(Imp.new(bytes))
+        internal fun new(bytes: List<UByte>): CowBytes = CowBytes(Imp.new(bytes.normalizeUByteList()))
 
         /**
          * Create a new owned CowBytes.
          */
-        internal fun newOwned(bytes: List<UByte>): CowBytes = CowBytes(Imp.Owned(bytes))
+        internal fun newOwned(bytes: List<UByte>): CowBytes = CowBytes(Imp.Owned(bytes.normalizeUByteList()))
     }
 }
 
@@ -66,6 +68,6 @@ public sealed class Imp {
         }
 
     public companion object {
-        public fun new(bytes: List<UByte>): Imp = Imp.Borrowed(bytes)
+        public fun new(bytes: List<UByte>): Imp = Imp.Borrowed(bytes.normalizeUByteList())
     }
 }

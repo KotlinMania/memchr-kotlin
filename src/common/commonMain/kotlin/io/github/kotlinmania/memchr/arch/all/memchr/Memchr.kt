@@ -1,6 +1,8 @@
 // port-lint: source arch/all/memchr.rs
 package io.github.kotlinmania.memchr.arch.all.memchr
 
+import io.github.kotlinmania.memchr.arch.all.normalizeUByteList
+
 // Provides architecture independent implementations of `memchr` and friends.
 //
 // The main types in this module are [One], [Two] and [Three]. They are for
@@ -21,10 +23,12 @@ internal const val USIZE_BYTES: Int = 8
  * Double-ended slice cursor holding half-open bounds `[start, end)` inside `haystack`.
  */
 internal class SliceIter(
-    private val haystack: List<UByte>,
+    haystack: List<UByte>,
     private var start: Int = 0,
-    private var end: Int = haystack.size,
+    end: Int = -1,
 ) {
+    private val haystack: List<UByte> = haystack.normalizeUByteList()
+    private var end: Int = if (end < 0) this.haystack.size else end
     fun next(findRange: (List<UByte>, Int, Int) -> Int?): Int? {
         val found = findRange(this.haystack, this.start, this.end) ?: return null
         this.start = found + 1
@@ -99,7 +103,10 @@ public class One(
      * The occurrence is reported as an offset into `haystack`. Its maximum
      * value for a non-empty haystack is `haystack.size - 1`.
      */
-    public fun find(haystack: List<UByte>): Int? = findRange(haystack, 0, haystack.size)
+    public fun find(haystack: List<UByte>): Int? {
+        val h = haystack.normalizeUByteList()
+        return findRange(h, 0, h.size)
+    }
 
     internal fun findRange(haystack: List<UByte>, start: Int, end: Int): Int? {
         if (start >= end) {
@@ -136,7 +143,10 @@ public class One(
      * The occurrence is reported as an offset into `haystack`. Its maximum
      * value for a non-empty haystack is `haystack.size - 1`.
      */
-    public fun rfind(haystack: List<UByte>): Int? = rfindRange(haystack, 0, haystack.size)
+    public fun rfind(haystack: List<UByte>): Int? {
+        val h = haystack.normalizeUByteList()
+        return rfindRange(h, 0, h.size)
+    }
 
     internal fun rfindRange(haystack: List<UByte>, start: Int, end: Int): Int? {
         if (start >= end) {
@@ -169,7 +179,10 @@ public class One(
     /**
      * Counts all occurrences of this byte in the given haystack.
      */
-    public fun count(haystack: List<UByte>): Int = countRange(haystack, 0, haystack.size)
+    public fun count(haystack: List<UByte>): Int {
+        val h = haystack.normalizeUByteList()
+        return countRange(h, 0, h.size)
+    }
 
     internal fun countRange(haystack: List<UByte>, start: Int, end: Int): Int {
         if (start >= end) {
@@ -297,7 +310,10 @@ public class Two(
      * The occurrence is reported as an offset into `haystack`. Its maximum
      * value for a non-empty haystack is `haystack.size - 1`.
      */
-    public fun find(haystack: List<UByte>): Int? = findRange(haystack, 0, haystack.size)
+    public fun find(haystack: List<UByte>): Int? {
+        val h = haystack.normalizeUByteList()
+        return findRange(h, 0, h.size)
+    }
 
     internal fun findRange(haystack: List<UByte>, start: Int, end: Int): Int? {
         if (start >= end) {
@@ -326,7 +342,10 @@ public class Two(
      * The occurrence is reported as an offset into `haystack`. Its maximum
      * value for a non-empty haystack is `haystack.size - 1`.
      */
-    public fun rfind(haystack: List<UByte>): Int? = rfindRange(haystack, 0, haystack.size)
+    public fun rfind(haystack: List<UByte>): Int? {
+        val h = haystack.normalizeUByteList()
+        return rfindRange(h, 0, h.size)
+    }
 
     internal fun rfindRange(haystack: List<UByte>, start: Int, end: Int): Int? {
         if (start >= end) {
@@ -449,7 +468,10 @@ public class Three(
      * The occurrence is reported as an offset into `haystack`. Its maximum
      * value for a non-empty haystack is `haystack.size - 1`.
      */
-    public fun find(haystack: List<UByte>): Int? = findRange(haystack, 0, haystack.size)
+    public fun find(haystack: List<UByte>): Int? {
+        val h = haystack.normalizeUByteList()
+        return findRange(h, 0, h.size)
+    }
 
     internal fun findRange(haystack: List<UByte>, start: Int, end: Int): Int? {
         if (start >= end) {
@@ -478,7 +500,10 @@ public class Three(
      * The occurrence is reported as an offset into `haystack`. Its maximum
      * value for a non-empty haystack is `haystack.size - 1`.
      */
-    public fun rfind(haystack: List<UByte>): Int? = rfindRange(haystack, 0, haystack.size)
+    public fun rfind(haystack: List<UByte>): Int? {
+        val h = haystack.normalizeUByteList()
+        return rfindRange(h, 0, h.size)
+    }
 
     internal fun rfindRange(haystack: List<UByte>, start: Int, end: Int): Int? {
         if (start >= end) {

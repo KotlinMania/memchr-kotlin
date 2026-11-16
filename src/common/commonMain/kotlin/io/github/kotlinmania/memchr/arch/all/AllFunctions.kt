@@ -6,8 +6,11 @@ package io.github.kotlinmania.memchr.arch.all
  * This uses a latency optimized variant of `memcmp` internally which *might*
  * make this faster for very short strings.
  */
-public fun isPrefix(haystack: List<UByte>, needle: List<UByte>): Boolean =
-    needle.size <= haystack.size && isEqual(haystack.subList(0, needle.size), needle)
+public fun isPrefix(haystack: List<UByte>, needle: List<UByte>): Boolean {
+    val h = haystack.normalizeUByteList()
+    val n = needle.normalizeUByteList()
+    return n.size <= h.size && isEqual(h.subList(0, n.size), n)
+}
 
 /**
  * Returns true if and only if `needle` is a suffix of `haystack`.
@@ -15,9 +18,11 @@ public fun isPrefix(haystack: List<UByte>, needle: List<UByte>): Boolean =
  * This uses a latency optimized variant of `memcmp` internally which *might*
  * make this faster for very short strings.
  */
-public fun isSuffix(haystack: List<UByte>, needle: List<UByte>): Boolean =
-    needle.size <= haystack.size &&
-        isEqual(haystack.subList(haystack.size - needle.size, haystack.size), needle)
+public fun isSuffix(haystack: List<UByte>, needle: List<UByte>): Boolean {
+    val h = haystack.normalizeUByteList()
+    val n = needle.normalizeUByteList()
+    return n.size <= h.size && isEqual(h.subList(h.size - n.size, h.size), n)
+}
 
 /**
  * Compare corresponding bytes in `x` and `y` for equality.
@@ -26,16 +31,31 @@ public fun isSuffix(haystack: List<UByte>, needle: List<UByte>): Boolean =
  * `x[i] == y[i]` for all `0 <= i < x.size`.
  */
 public fun isEqual(x: List<UByte>, y: List<UByte>): Boolean {
-    if (x.size != y.size) {
+    val xs = x.normalizeUByteList()
+    val ys = y.normalizeUByteList()
+    if (xs.size != ys.size) {
         return false
     }
     var i = 0
-    val len = x.size
+    val len = xs.size
     while (i < len) {
-        if (x[i] != y[i]) {
+        if (xs[i] != ys[i]) {
             return false
         }
         i += 1
     }
     return true
+}
+
+internal fun List<UByte>.normalizeUByteList(): List<UByte> {
+    if (this.isEmpty()) return this
+    val raw: List<Any?> = this
+    if (raw[0] is UByte) return this
+    return List(raw.size) { i ->
+        when (val elem = raw[i]) {
+            is UByte -> elem
+            is Number -> elem.toByte().toUByte()
+            else -> throw IllegalArgumentException("Expected UByte or Number byte element, got $elem")
+        }
+    }
 }

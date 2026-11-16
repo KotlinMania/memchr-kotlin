@@ -31,12 +31,14 @@ internal fun rfind(haystack: List<UByte>, needle: List<UByte>): Int? {
     return null
 }
 
-@kotlin.test.Test
-public fun forward() {
-    Runner.new().fwdAll(::find).run()
-}
+public class NaiveSubstringTests {
+    @kotlin.test.Test
+    public fun forward() {
+        Runner.new().fwdAll(::find).run()
+    }
 
-@kotlin.test.Test
-public fun reverse() {
-    Runner.new().revAll(::rfind).run()
+    @kotlin.test.Test
+    public fun reverse() {
+        Runner.new().revAll(::rfind).run()
+    }
 }

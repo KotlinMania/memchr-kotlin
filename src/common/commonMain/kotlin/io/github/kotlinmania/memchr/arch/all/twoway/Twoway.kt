@@ -3,6 +3,7 @@ package io.github.kotlinmania.memchr.arch.all.twoway
 
 import io.github.kotlinmania.memchr.arch.all.isPrefix
 import io.github.kotlinmania.memchr.arch.all.isSuffix
+import io.github.kotlinmania.memchr.arch.all.normalizeUByteList
 import io.github.kotlinmania.memchr.memmem.searcher.Pre
 
 // An implementation of the [Two-Way substring search algorithm][two-way].
@@ -49,7 +50,7 @@ public class Finder(
      * including at `haystack.size`.
      */
     public fun find(haystack: List<UByte>, needle: List<UByte>): Int? =
-        this.findWithPrefilter(null, haystack, needle)
+        this.findWithPrefilter(null, haystack.normalizeUByteList(), needle.normalizeUByteList())
 
     /**
      * This is like [Finder.find], but it accepts a prefilter for
@@ -160,16 +161,17 @@ public class Finder(
          * including at `haystack.size`.
          */
         public fun new(needle: List<UByte>): Finder {
-            val byteset = ApproximateByteSet.new(needle)
-            val minSuffix = Suffix.forward(needle, SuffixKind.Minimal)
-            val maxSuffix = Suffix.forward(needle, SuffixKind.Maximal)
+            val n = needle.normalizeUByteList()
+            val byteset = ApproximateByteSet.new(n)
+            val minSuffix = Suffix.forward(n, SuffixKind.Minimal)
+            val maxSuffix = Suffix.forward(n, SuffixKind.Maximal)
             val (periodLowerBound, criticalPos) =
                 if (minSuffix.pos > maxSuffix.pos) {
                     kotlin.Pair(minSuffix.period, minSuffix.pos)
                 } else {
                     kotlin.Pair(maxSuffix.period, maxSuffix.pos)
                 }
-            val shift = Shift.forward(needle, periodLowerBound, criticalPos)
+            val shift = Shift.forward(n, periodLowerBound, criticalPos)
             return Finder(TwoWay(byteset = byteset, criticalPos = criticalPos, shift = shift))
         }
     }
@@ -193,11 +195,14 @@ public class FinderRev(
      * An empty `needle` results in a match at every position in a haystack,
      * including at `haystack.size`.
      */
-    public fun rfind(haystack: List<UByte>, needle: List<UByte>): Int? =
-        when (val matchVal = this.value.shift) {
-            is Shift.Small -> this.rfindSmallImp(haystack, needle, matchVal.period)
-            is Shift.Large -> this.rfindLargeImp(haystack, needle, matchVal.shift)
+    public fun rfind(haystack: List<UByte>, needle: List<UByte>): Int? {
+        val h = haystack.normalizeUByteList()
+        val n = needle.normalizeUByteList()
+        return when (val matchVal = this.value.shift) {
+            is Shift.Small -> this.rfindSmallImp(h, n, matchVal.period)
+            is Shift.Large -> this.rfindLargeImp(h, n, matchVal.shift)
         }
+    }
 
     internal fun rfindSmallImp(haystack: List<UByte>, needle: List<UByte>, period: Int): Int? {
         val nlen = needle.size
@@ -269,16 +274,17 @@ public class FinderRev(
          * including at `haystack.size`.
          */
         public fun new(needle: List<UByte>): FinderRev {
-            val byteset = ApproximateByteSet.new(needle)
-            val minSuffix = Suffix.reverse(needle, SuffixKind.Minimal)
-            val maxSuffix = Suffix.reverse(needle, SuffixKind.Maximal)
+            val n = needle.normalizeUByteList()
+            val byteset = ApproximateByteSet.new(n)
+            val minSuffix = Suffix.reverse(n, SuffixKind.Minimal)
+            val maxSuffix = Suffix.reverse(n, SuffixKind.Maximal)
             val (periodLowerBound, criticalPos) =
                 if (minSuffix.pos < maxSuffix.pos) {
                     kotlin.Pair(minSuffix.period, minSuffix.pos)
                 } else {
                     kotlin.Pair(maxSuffix.period, maxSuffix.pos)
                 }
-            val shift = Shift.reverse(needle, periodLowerBound, criticalPos)
+            val shift = Shift.reverse(n, periodLowerBound, criticalPos)
             return FinderRev(TwoWay(byteset = byteset, criticalPos = criticalPos, shift = shift))
         }
     }

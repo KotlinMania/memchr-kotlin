@@ -2,6 +2,7 @@
 package io.github.kotlinmania.memchr.memmem.searcher
 
 import io.github.kotlinmania.memchr.arch.all.memchr.One
+import io.github.kotlinmania.memchr.arch.all.normalizeUByteList
 import io.github.kotlinmania.memchr.arch.all.packedpair.HeuristicFrequencyRank
 import io.github.kotlinmania.memchr.arch.all.packedpair.Finder as PackedPairFinder
 import io.github.kotlinmania.memchr.arch.all.packedpair.Pair as PackedPair
@@ -39,24 +40,26 @@ public class Searcher internal constructor(
         haystack: List<UByte>,
         needle: List<UByte>,
     ): Int? {
-        if (haystack.size < needle.size) {
+        val h = haystack.normalizeUByteList()
+        val n = needle.normalizeUByteList()
+        if (h.size < n.size) {
             return null
         }
         return when (val k = this.kind) {
             is SearcherKind.Empty -> 0
-            is SearcherKind.OneByte -> memchr(k.needle, haystack)
+            is SearcherKind.OneByte -> memchr(k.needle, h)
             is SearcherKind.TwoWay ->
-                if (rabinkarpIsFast(haystack, needle)) {
-                    this.rabinkarp.find(haystack, needle)
+                if (rabinkarpIsFast(h, n)) {
+                    this.rabinkarp.find(h, n)
                 } else {
-                    k.finder.find(haystack, needle)
+                    k.finder.find(h, n)
                 }
             is SearcherKind.TwoWayWithPrefilter ->
-                if (rabinkarpIsFast(haystack, needle)) {
-                    this.rabinkarp.find(haystack, needle)
+                if (rabinkarpIsFast(h, n)) {
+                    this.rabinkarp.find(h, n)
                 } else {
                     val pre = Pre(prestate = prestate, prestrat = k.prestrat)
-                    k.finder.findWithPrefilter(pre, haystack, needle)
+                    k.finder.findWithPrefilter(pre, h, n)
                 }
         }
     }
@@ -72,21 +75,22 @@ public class Searcher internal constructor(
             ranker: HeuristicFrequencyRank,
             needle: List<UByte>,
         ): Searcher {
-            val rabinkarp = RabinKarpFinder.new(needle)
-            if (needle.size <= 1) {
-                return if (needle.isEmpty()) {
+            val n = needle.normalizeUByteList()
+            val rabinkarp = RabinKarpFinder.new(n)
+            if (n.size <= 1) {
+                return if (n.isEmpty()) {
                     Searcher(kind = SearcherKind.Empty, rabinkarp = rabinkarp)
                 } else {
-                    Searcher(kind = SearcherKind.OneByte(needle[0]), rabinkarp = rabinkarp)
+                    Searcher(kind = SearcherKind.OneByte(n[0]), rabinkarp = rabinkarp)
                 }
             }
-            val pair = PackedPair.withRanker(needle, ranker) ?: return twoway(needle, rabinkarp, null)
+            val pair = PackedPair.withRanker(n, ranker) ?: return twoway(n, rabinkarp, null)
             check(pair.index1() != pair.index2()) { "pair offsets should not be equivalent" }
             return if (prefilter.isNone()) {
-                twoway(needle, rabinkarp, null)
+                twoway(n, rabinkarp, null)
             } else {
-                val prestrat = Prefilter.fallback(ranker, pair, needle)
-                twoway(needle, rabinkarp, prestrat)
+                val prestrat = Prefilter.fallback(ranker, pair, n)
+                twoway(n, rabinkarp, prestrat)
             }
         }
 
@@ -156,17 +160,19 @@ public class SearcherRev internal constructor(
      * finder was initialized with.
      */
     public fun rfind(haystack: List<UByte>, needle: List<UByte>): Int? {
-        if (haystack.size < needle.size) {
+        val h = haystack.normalizeUByteList()
+        val n = needle.normalizeUByteList()
+        if (h.size < n.size) {
             return null
         }
         return when (val k = this.kind) {
-            is SearcherRevKind.Empty -> haystack.size
-            is SearcherRevKind.OneByte -> memrchr(k.needle, haystack)
+            is SearcherRevKind.Empty -> h.size
+            is SearcherRevKind.OneByte -> memrchr(k.needle, h)
             is SearcherRevKind.TwoWay ->
-                if (rabinkarpIsFast(haystack, needle)) {
-                    this.rabinkarp.rfind(haystack, needle)
+                if (rabinkarpIsFast(h, n)) {
+                    this.rabinkarp.rfind(h, n)
                 } else {
-                    k.finder.rfind(haystack, needle)
+                    k.finder.rfind(h, n)
                 }
         }
     }
@@ -178,17 +184,18 @@ public class SearcherRev internal constructor(
          * of a needle in a haystack.
          */
         public fun new(needle: List<UByte>): SearcherRev {
+            val n = needle.normalizeUByteList()
             val kind =
-                if (needle.size <= 1) {
-                    if (needle.isEmpty()) {
+                if (n.size <= 1) {
+                    if (n.isEmpty()) {
                         SearcherRevKind.Empty
                     } else {
-                        SearcherRevKind.OneByte(needle[0])
+                        SearcherRevKind.OneByte(n[0])
                     }
                 } else {
-                    SearcherRevKind.TwoWay(TwoWayFinderRev.new(needle))
+                    SearcherRevKind.TwoWay(TwoWayFinderRev.new(n))
                 }
-            val rabinkarp = RabinKarpFinderRev.new(needle)
+            val rabinkarp = RabinKarpFinderRev.new(n)
             return SearcherRev(kind = kind, rabinkarp = rabinkarp)
         }
     }
