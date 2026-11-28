@@ -2,6 +2,7 @@
 
 package io.github.kotlinmania.memchr
 
+import io.github.kotlinmania.rustlang.core.intrinsics.kmDealloc
 import io.github.kotlinmania.rustlang.core.mem.PrimitiveLayouts
 import io.github.kotlinmania.rustlang.core.ptr.ConstPtr
 import io.github.kotlinmania.rustlang.core.slice.asPtr
@@ -35,6 +36,20 @@ internal fun List<UByte>.toSinglePtrRange(): Pair<ConstPtr, ConstPtr> {
     val start = normalized.asPtr()
     val end = ConstPtr(start.rawAddress + (normalized.size.toLong() * PrimitiveLayouts.U8.strideBytes))
     return Pair(start, end)
+}
+
+internal inline fun <R> List<UByte>.withSlicePtrRange(block: (ConstPtr, ConstPtr) -> R): R {
+    val normalized = normalizeUByteList()
+    if (normalized.isEmpty()) {
+        val emptyPtr = ConstPtr(16L, 0L)
+        return block(emptyPtr, emptyPtr)
+    }
+    val byteLen = normalized.size.toLong() * PrimitiveLayouts.U8.strideBytes
+    val start = normalized.asPtr()
+    val end = ConstPtr(start.rawAddress + byteLen)
+    val result = block(start, end)
+    kmDealloc(start.rawAddress, byteLen, 1L)
+    return result
 }
 
 internal fun ConstPtr.add(offset: Int): ConstPtr =

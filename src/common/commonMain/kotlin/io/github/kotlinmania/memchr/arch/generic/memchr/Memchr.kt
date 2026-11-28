@@ -6,6 +6,7 @@ import io.github.kotlinmania.memchr.add
 import io.github.kotlinmania.memchr.ext.asUsize
 import io.github.kotlinmania.memchr.ext.distance
 import io.github.kotlinmania.memchr.toSinglePtrRange
+import io.github.kotlinmania.memchr.withSlicePtrRange
 import io.github.kotlinmania.memchr.vector.MoveMask
 import io.github.kotlinmania.memchr.vector.Vector
 import io.github.kotlinmania.memchr.vector.VectorSpec
@@ -1109,14 +1110,10 @@ internal open class Iter internal constructor(
  * pointer must be greater than or equal to the starting pointer and less than
  * the end pointer.
  */
-internal fun searchSliceWithRaw(haystack: List<UByte>, findRaw: (ConstPtr, ConstPtr) -> ConstPtr?): Int? {
-    // SAFETY: We rely on `findRaw` to return a correct and valid pointer, but
-    // otherwise, `start` and `end` are valid due to the guarantees provided by
-    // a &[u8].
-    val (start, end) = haystack.toSinglePtrRange()
-    val found = (findRaw(start, end) ?: return null)
-    return found.distance(start)
-}
+internal fun searchSliceWithRaw(haystack: List<UByte>, findRaw: (ConstPtr, ConstPtr) -> ConstPtr?): Int? =
+    haystack.withSlicePtrRange { start, end ->
+        findRaw(start, end)?.distance(start)
+    }
 
 /**
  * Performs a forward byte-at-a-time loop until either `ptr >= endPtr` or

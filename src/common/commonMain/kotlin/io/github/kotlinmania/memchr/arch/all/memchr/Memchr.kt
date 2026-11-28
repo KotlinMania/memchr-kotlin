@@ -9,7 +9,7 @@ import io.github.kotlinmania.memchr.arch.generic.memchr.searchSliceWithRaw
 import io.github.kotlinmania.memchr.ext.asUsize
 import io.github.kotlinmania.memchr.ext.distance
 import io.github.kotlinmania.memchr.normalizeUByteList
-import io.github.kotlinmania.memchr.toSinglePtrRange
+import io.github.kotlinmania.memchr.withSlicePtrRange
 import io.github.kotlinmania.rustlang.core.mem.PrimitiveLayouts
 import io.github.kotlinmania.rustlang.core.mem.TypeLayout
 import io.github.kotlinmania.rustlang.core.ptr.ConstPtr
@@ -89,12 +89,10 @@ public open class One(
     /**
      * Counts all occurrences of this byte in the given haystack.
      */
-    public open fun count(haystack: List<UByte>): Int {
-        // SAFETY: All of our pointers are derived directly from a borrowed
-        // slice, which is guaranteed to be valid.
-        val (start, end) = haystack.toSinglePtrRange()
-        return this.countRaw(start, end)
-    }
+    public open fun count(haystack: List<UByte>): Int =
+        haystack.withSlicePtrRange { start, end ->
+            this.countRaw(start, end)
+        }
 
     /**
      * Like `find`, but accepts and returns raw pointers.
