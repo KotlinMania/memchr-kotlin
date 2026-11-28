@@ -1,8 +1,10 @@
 package io.github.kotlinmania.memchr.memmem
 
+import io.github.kotlinmania.memchr.SizeHint
 import io.github.kotlinmania.memchr.arch.all.packedpair.DefaultFrequencyRank
 import io.github.kotlinmania.memchr.arch.all.packedpair.HeuristicFrequencyRank
 import io.github.kotlinmania.memchr.cow.CowBytes
+import io.github.kotlinmania.memchr.memmem.searcher.PrefilterConfig as Prefilter
 import io.github.kotlinmania.memchr.memmem.searcher.PrefilterState
 import io.github.kotlinmania.memchr.memmem.searcher.Searcher
 import io.github.kotlinmania.memchr.memmem.searcher.SearcherRev
@@ -10,7 +12,6 @@ import io.github.kotlinmania.memchr.normalizeUByteList
 import io.github.kotlinmania.rustlang.core.num.rustCheckedSub
 import io.github.kotlinmania.rustlang.core.num.rustSaturatingAdd
 import kotlin.math.max
-import io.github.kotlinmania.memchr.memmem.searcher.PrefilterConfig as Prefilter
 
 /**
  * An iterator over non-overlapping substring matches.
@@ -58,21 +59,21 @@ public open class FindIter(
         return pos
     }
 
-    public open fun sizeHint(): Pair<Int, Int?> {
+    public open fun sizeHint(): SizeHint {
         // The largest possible number of non-overlapping matches is the
         // quotient of the haystack and the needle (or the length of the
         // haystack, if the needle is empty)
         return when (val matchVal = ((this.haystack.size).toLong() - (this.pos).toLong()).takeIf { it in Int.MIN_VALUE..Int.MAX_VALUE }?.toInt()) {
-            null -> Pair(0, 0)
+            null -> SizeHint(0, 0)
             else -> {
                 val haystackLen = matchVal
                 when (val matchVal1 = this.finder.needle().size) {
                     // Empty needles always succeed and match at every point
                     // (including the very end)
-                    0 -> Pair(rustSaturatingAdd(haystackLen, 1), ((haystackLen).toLong() + (1).toLong()).takeIf { it in Int.MIN_VALUE..Int.MAX_VALUE }?.toInt())
+                    0 -> SizeHint(rustSaturatingAdd(haystackLen, 1), ((haystackLen).toLong() + (1).toLong()).takeIf { it in Int.MIN_VALUE..Int.MAX_VALUE }?.toInt())
                     else -> {
                         val needleLen = matchVal1
-                        Pair(0, haystackLen / needleLen)
+                        SizeHint(0, haystackLen / needleLen)
                     }
                 }
             }

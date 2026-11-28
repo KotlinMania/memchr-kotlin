@@ -39,7 +39,8 @@ public class MemchrInlineTests {
     @kotlin.test.Test
     public fun reverseOne() {
         Runner.new(1).reverseIter({ haystack, needles ->
-            One.new(needles[0]).iter(haystack).rev().toList()
+            val revIter = One.new(needles[0]).iter(haystack).rev()
+            revIter.toList()
         })
     }
 
@@ -64,7 +65,8 @@ public class MemchrInlineTests {
         Runner.new(2).reverseIter(closure1@{ haystack, needles ->
             val n1 = needles.getOrNull(0) ?: return@closure1 null
             val n2 = needles.getOrNull(1) ?: return@closure1 null
-            Two.new(n1, n2).iter(haystack).rev().toList()
+            val revIter = Two.new(n1, n2).iter(haystack).rev()
+            revIter.toList()
         })
     }
 
@@ -84,7 +86,8 @@ public class MemchrInlineTests {
             val n1 = needles.getOrNull(0) ?: return@closure3 null
             val n2 = needles.getOrNull(1) ?: return@closure3 null
             val n3 = needles.getOrNull(2) ?: return@closure3 null
-            Three.new(n1, n2, n3).iter(haystack).rev().toList()
+            val revIter = Three.new(n1, n2, n3).iter(haystack).rev()
+            revIter.toList()
         })
     }
 

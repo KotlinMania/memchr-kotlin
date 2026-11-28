@@ -11,6 +11,12 @@ struct MemchrExportTests {
         #expect(io.github.kotlinmania.memchr.memchr.memchr2(needle1: 107, needle2: 113, haystack: Array("the quick brown fox".utf8)) == 4)
         #expect(io.github.kotlinmania.memchr.memchr.memchr3(needle1: 107, needle2: 113, needle3: 117, haystack: Array("the quick brown fox".utf8)) == 4)
         #expect(io.github.kotlinmania.memchr.memchr.memchr(needle: 120, haystack: haystack) == nil)
+
+        let iter = io.github.kotlinmania.memchr.memchr.memchrIter(needle: 111, haystack: haystack)
+        let hint = iter.sizeHint()
+        #expect(hint.lower == 0)
+        #expect(hint.upper == 16)
+        #expect(iter.next() == 1)
     }
 
     @Test("Substring searches Finder and FinderRev find forward and reverse matches")

@@ -163,4 +163,3 @@ package io.github.kotlinmania.memchr
 // be needed. (This feature is somewhat of a holdover from this crate's origins.
 // Originally, this crate was literally just a safe wrapper function around the
 // `memchr` function from `libc`.)
-

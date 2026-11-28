@@ -1,6 +1,7 @@
 // port-lint: source memchr.rs
 package io.github.kotlinmania.memchr.memchr
 
+import io.github.kotlinmania.memchr.SizeHint
 import io.github.kotlinmania.memchr.arch.all.memchr.One
 import io.github.kotlinmania.memchr.arch.all.memchr.Three
 import io.github.kotlinmania.memchr.arch.all.memchr.Two
@@ -283,7 +284,7 @@ public open class Memchr(
         })
     }
 
-    public open fun sizeHint(): Pair<Int, Int?> = this.it.sizeHint()
+    public open fun sizeHint(): SizeHint = this.it.sizeHint()
 
     public open fun nextBack(): Int? {
         // SAFETY: All of our implementations of memchr ensure that any
@@ -324,7 +325,7 @@ public open class MemchrRev(
 
     public open fun nextBack(): Int? = this.inner.next()
 
-    public open fun sizeHint(): Pair<Int, Int?> = this.inner.sizeHint()
+    public open fun sizeHint(): SizeHint = this.inner.sizeHint()
 
     public open fun rev(): Memchr = this.inner
 }
@@ -364,7 +365,7 @@ public open class Memchr2(
         return this.it.next({ s, e -> memchr2Raw(this.needle1, this.needle2, s, e) })
     }
 
-    public open fun sizeHint(): Pair<Int, Int?> = this.it.sizeHint()
+    public open fun sizeHint(): SizeHint = this.it.sizeHint()
 
     public open fun nextBack(): Int? {
         // SAFETY: All of our implementations of memchr ensure that any
@@ -407,7 +408,7 @@ public open class Memchr2Rev(
 
     public open fun nextBack(): Int? = this.inner.next()
 
-    public open fun sizeHint(): Pair<Int, Int?> = this.inner.sizeHint()
+    public open fun sizeHint(): SizeHint = this.inner.sizeHint()
 
     public open fun rev(): Memchr2 = this.inner
 }
@@ -450,7 +451,7 @@ public open class Memchr3(
         })
     }
 
-    public open fun sizeHint(): Pair<Int, Int?> = this.it.sizeHint()
+    public open fun sizeHint(): SizeHint = this.it.sizeHint()
 
     public open fun nextBack(): Int? {
         // SAFETY: All of our implementations of memchr ensure that any
@@ -493,7 +494,7 @@ public open class Memchr3Rev(
 
     public open fun nextBack(): Int? = this.inner.next()
 
-    public open fun sizeHint(): Pair<Int, Int?> = this.inner.sizeHint()
+    public open fun sizeHint(): SizeHint = this.inner.sizeHint()
 
     public open fun rev(): Memchr3 = this.inner
 }

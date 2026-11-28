@@ -1,6 +1,7 @@
 // port-lint: source arch/generic/memchr.rs
 package io.github.kotlinmania.memchr.arch.generic.memchr
 
+import io.github.kotlinmania.memchr.SizeHint
 import io.github.kotlinmania.memchr.add
 import io.github.kotlinmania.memchr.ext.asUsize
 import io.github.kotlinmania.memchr.ext.distance
@@ -1062,9 +1063,9 @@ internal open class Iter internal constructor(
     /**
      * Provides an implementation of `Iterator.sizeHint`.
      */
-    internal open fun sizeHint(): Pair<Int, Int?> {
+    internal open fun sizeHint(): SizeHint {
         val remaining = (this.end.rawAddress - this.start.rawAddress).coerceIn(0L, Int.MAX_VALUE.toLong()).toInt()
-        return Pair(0, remaining)
+        return SizeHint(0, remaining)
     }
 
     public companion object {

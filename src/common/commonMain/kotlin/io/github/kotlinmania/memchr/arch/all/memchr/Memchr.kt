@@ -1,6 +1,7 @@
 // port-lint: source arch/all/memchr.rs
 package io.github.kotlinmania.memchr.arch.all.memchr
 
+import io.github.kotlinmania.memchr.SizeHint
 import io.github.kotlinmania.memchr.arch.generic.memchr.Iter
 import io.github.kotlinmania.memchr.arch.generic.memchr.fwdByteByByte
 import io.github.kotlinmania.memchr.arch.generic.memchr.revByteByByte
@@ -350,7 +351,7 @@ public open class OneIter(
         })
     }
 
-    public open fun sizeHint(): Pair<Int, Int?> = this.it.sizeHint()
+    public open fun sizeHint(): SizeHint = this.it.sizeHint()
 
     public open fun nextBack(): Int? {
         // SAFETY: We rely on the generic iterator to provide valid start
@@ -380,7 +381,7 @@ internal open class OneIterRev(
 
     public open fun nextBack(): Int? = this.inner.next()
 
-    public open fun sizeHint(): Pair<Int, Int?> = this.inner.sizeHint()
+    public open fun sizeHint(): SizeHint = this.inner.sizeHint()
 
     public open fun rev(): OneIter = this.inner
 }
@@ -635,7 +636,7 @@ public open class TwoIter(
         return this.it.next({ s, e -> this.searcher.findRaw(s, e) })
     }
 
-    public open fun sizeHint(): Pair<Int, Int?> = this.it.sizeHint()
+    public open fun sizeHint(): SizeHint = this.it.sizeHint()
 
     public open fun nextBack(): Int? {
         // SAFETY: We rely on the generic iterator to provide valid start
@@ -665,7 +666,7 @@ internal open class TwoIterRev(
 
     public open fun nextBack(): Int? = this.inner.next()
 
-    public open fun sizeHint(): Pair<Int, Int?> = this.inner.sizeHint()
+    public open fun sizeHint(): SizeHint = this.inner.sizeHint()
 
     public open fun rev(): TwoIter = this.inner
 }
@@ -930,7 +931,7 @@ public open class ThreeIter(
         return this.it.next({ s, e -> this.searcher.findRaw(s, e) })
     }
 
-    public open fun sizeHint(): Pair<Int, Int?> = this.it.sizeHint()
+    public open fun sizeHint(): SizeHint = this.it.sizeHint()
 
     public open fun nextBack(): Int? {
         // SAFETY: We rely on the generic iterator to provide valid start
@@ -960,7 +961,7 @@ internal open class ThreeIterRev(
 
     public open fun nextBack(): Int? = this.inner.next()
 
-    public open fun sizeHint(): Pair<Int, Int?> = this.inner.sizeHint()
+    public open fun sizeHint(): SizeHint = this.inner.sizeHint()
 
     public open fun rev(): ThreeIter = this.inner
 }
