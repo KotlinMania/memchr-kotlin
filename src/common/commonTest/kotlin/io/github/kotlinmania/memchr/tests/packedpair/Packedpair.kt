@@ -168,9 +168,12 @@ public open class Seed(
             (indexStart until needleLen).asSequence().flatMap({ index1 ->
                 (index1 until needleLen).asSequence().flatMap({ index2 ->
                     (needleLen..Seed.HAYSTACK_LENGTH_LIMIT).asSequence().flatMap({ haystackLen ->
-                        sequenceOfNotNull(Test.new(this, index1, index2, haystackLen, needleLen, null)) + (0..(haystackLen - needleLen)).asSequence().mapNotNull({ output ->
-                            Test.new(this, index1, index2, haystackLen, needleLen, output)
-                        })
+                        val noneSeq = listOfNotNull(Test.new(this, index1, index2, haystackLen, needleLen, null)).asSequence()
+                        val someSeq =
+                            (0..(haystackLen - needleLen)).asSequence().mapNotNull({ output ->
+                                Test.new(this, index1, index2, haystackLen, needleLen, output)
+                            })
+                        noneSeq + someSeq
                     })
                 })
             })
