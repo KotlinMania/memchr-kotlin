@@ -21,11 +21,11 @@ import kotlin.math.max
  * `h` is the scope of the haystack while `n` is the scope of the
  * needle.
  */
-public open class FindIter(
-    public var haystack: List<UByte>,
+public open class FindIter internal constructor(
+    internal var haystack: List<UByte>,
     internal var prestate: PrefilterState,
-    public var finder: Finder,
-    public var pos: Int,
+    internal var finder: Finder,
+    internal var pos: Int,
 ) : Iterable<Int> {
     override fun iterator(): Iterator<Int> = object : AbstractIterator<Int>() {
         override fun computeNext() {
@@ -96,14 +96,14 @@ public open class FindIter(
  * `h` is the scope of the haystack while `n` is the scope of the
  * needle.
  */
-public open class FindRevIter(
-    public var haystack: List<UByte>,
-    public var finder: FinderRev,
+public open class FindRevIter internal constructor(
+    internal var haystack: List<UByte>,
+    internal var finder: FinderRev,
     /**
      * When searching with an empty needle, this gets set to `None` after
      * we've yielded the last element at `0`.
      */
-    public var pos: Int?,
+    internal var pos: Int?,
 ) : Iterable<Int> {
     override fun iterator(): Iterator<Int> = object : AbstractIterator<Int>() {
         override fun computeNext() {
@@ -175,8 +175,8 @@ public open class FindRevIter(
  * version which permits building a `Finder` that is not connected to
  * the scope of its needle.
  */
-public open class Finder(
-    public var needle: CowBytes,
+public open class Finder internal constructor(
+    internal var needle: CowBytes,
     internal var searcher: Searcher,
 ) {
     public open fun clone(): Finder = Finder(needle, searcher)
@@ -297,8 +297,8 @@ public open class Finder(
  * version which permits building a `FinderRev` that is not connected to
  * the scope of its needle.
  */
-public open class FinderRev(
-    public var needle: CowBytes,
+public open class FinderRev internal constructor(
+    internal var needle: CowBytes,
     internal var searcher: SearcherRev,
 ) {
     public open fun clone(): FinderRev = FinderRev(needle, searcher)
@@ -411,8 +411,8 @@ public open class FinderRev(
  * Currently, the only configuration exposed is the ability to disable
  * heuristic prefilters used to speed up certain searches.
  */
-public open class FinderBuilder(
-    public var prefilter: Prefilter,
+public open class FinderBuilder internal constructor(
+    internal var prefilter: Prefilter,
 ) {
     public open fun clone(): FinderBuilder = FinderBuilder(prefilter)
 
@@ -420,20 +420,20 @@ public open class FinderBuilder(
      * Build a forward finder using the given needle from the current
      * settings.
      */
-    public open fun buildForward(needle: List<UByte>): Finder = this.buildForwardWithRanker(DefaultFrequencyRank, needle)
+    public open fun buildForward(needle: List<UByte>): Finder = this.buildForwardWithRanker(DefaultFrequencyRank(), needle)
 
     /**
      * Build an owned forward finder using the given needle from the current
      * settings.
      */
-    public open fun buildForwardOwned(needle: List<UByte>): Finder = this.buildForwardWithRankerOwned(DefaultFrequencyRank, needle)
+    public open fun buildForwardOwned(needle: List<UByte>): Finder = this.buildForwardWithRankerOwned(DefaultFrequencyRank(), needle)
 
     /**
      * Build a forward finder using the given needle and a custom heuristic
      * for determining the frequency of a given byte in the dataset. See
      * [HeuristicFrequencyRank] for more details.
      */
-    public open fun <R : HeuristicFrequencyRank> buildForwardWithRanker(ranker: R, needle: List<UByte>): Finder {
+    public open fun buildForwardWithRanker(ranker: HeuristicFrequencyRank, needle: List<UByte>): Finder {
         val needle1 = needle.normalizeUByteList()
         return Finder(needle = CowBytes.new(needle1), searcher = Searcher.new(this.prefilter, ranker, needle1))
     }
@@ -443,7 +443,7 @@ public open class FinderBuilder(
      * heuristic for determining the frequency of a given byte in the dataset.
      * See [HeuristicFrequencyRank] for more details.
      */
-    public open fun <R : HeuristicFrequencyRank> buildForwardWithRankerOwned(ranker: R, needle: List<UByte>): Finder {
+    public open fun buildForwardWithRankerOwned(ranker: HeuristicFrequencyRank, needle: List<UByte>): Finder {
         val needle1 = needle.normalizeUByteList()
         val searcher = Searcher.new(this.prefilter, ranker, needle1)
         return Finder(needle = CowBytes.newOwned(needle1), searcher = searcher)

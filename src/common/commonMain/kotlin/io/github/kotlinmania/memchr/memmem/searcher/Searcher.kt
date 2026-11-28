@@ -145,7 +145,6 @@ internal open class Searcher(
                 }
                 else -> {
                     val prestrat1 = prestrat
-                    trace("building scalar two-way substring searcher with a prefilter")
                     val twoWayWithPrefilter = TwoWayWithPrefilter(finder = finder, prestrat = prestrat1)
                     val kind1 = SearcherKind(twoWayWithPrefilter = twoWayWithPrefilter)
                     Searcher(call = ::searcherKindTwoWayWithPrefilter, kind = kind1, rabinkarp = rabinkarp)

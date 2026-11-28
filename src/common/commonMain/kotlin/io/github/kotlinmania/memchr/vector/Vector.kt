@@ -25,7 +25,7 @@ import io.github.kotlinmania.rustlang.core.ptr.ConstPtr
  * to ensure they get appropriately inlined. (inline(always) cannot be used
  * with targetFeature.)
  */
-internal interface Vector<T, out Mask> {
+internal interface Vector<T, out Mask : MoveMask<*>> {
     /**
      * The number of bytes in the vector. That is, this is the size of the
      * vector in memory.
@@ -193,6 +193,9 @@ internal open class SensibleMoveMask(
      * the bytes.
      */
     public open fun getForOffset(): UInt = this.value
+
+    public override fun allZerosExceptLeastSignificant(n: Int): SensibleMoveMask =
+        Companion.allZerosExceptLeastSignificant(n)
 
     public override fun hasNonZero(): Boolean = this.value != 0u
 

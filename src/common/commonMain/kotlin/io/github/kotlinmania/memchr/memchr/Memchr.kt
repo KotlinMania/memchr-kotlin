@@ -254,8 +254,8 @@ public fun memrchr3Iter(needle1: UByte, needle2: UByte, needle3: UByte, haystack
  * The scope parameter `h` refers to the scope of the haystack being
  * searched.
  */
-public open class Memchr(
-    public var needle1: UByte,
+public open class Memchr internal constructor(
+    internal var needle1: UByte,
     internal var it: Iter,
 ) : Iterable<Int> {
     override fun iterator(): Iterator<Int> = object : AbstractIterator<Int>() {
@@ -307,8 +307,8 @@ public open class Memchr(
     }
 }
 
-public open class MemchrRev(
-    public var inner: Memchr,
+public open class MemchrRev internal constructor(
+    internal var inner: Memchr,
 ) : Iterable<Int> {
     override fun iterator(): Iterator<Int> = object : AbstractIterator<Int>() {
         override fun computeNext() {
@@ -342,9 +342,9 @@ public open class MemchrRev(
  * The scope parameter `h` refers to the scope of the haystack being
  * searched.
  */
-public open class Memchr2(
-    public var needle1: UByte,
-    public var needle2: UByte,
+public open class Memchr2 internal constructor(
+    internal var needle1: UByte,
+    internal var needle2: UByte,
     internal var it: Iter,
 ) : Iterable<Int> {
     override fun iterator(): Iterator<Int> = object : AbstractIterator<Int>() {
@@ -390,8 +390,8 @@ public open class Memchr2(
     }
 }
 
-public open class Memchr2Rev(
-    public var inner: Memchr2,
+public open class Memchr2Rev internal constructor(
+    internal var inner: Memchr2,
 ) : Iterable<Int> {
     override fun iterator(): Iterator<Int> = object : AbstractIterator<Int>() {
         override fun computeNext() {
@@ -425,10 +425,10 @@ public open class Memchr2Rev(
  * The scope parameter `h` refers to the scope of the haystack being
  * searched.
  */
-public open class Memchr3(
-    public var needle1: UByte,
-    public var needle2: UByte,
-    public var needle3: UByte,
+public open class Memchr3 internal constructor(
+    internal var needle1: UByte,
+    internal var needle2: UByte,
+    internal var needle3: UByte,
     internal var it: Iter,
 ) : Iterable<Int> {
     override fun iterator(): Iterator<Int> = object : AbstractIterator<Int>() {
@@ -476,8 +476,8 @@ public open class Memchr3(
     }
 }
 
-public open class Memchr3Rev(
-    public var inner: Memchr3,
+public open class Memchr3Rev internal constructor(
+    internal var inner: Memchr3,
 ) : Iterable<Int> {
     override fun iterator(): Iterator<Int> = object : AbstractIterator<Int>() {
         override fun computeNext() {

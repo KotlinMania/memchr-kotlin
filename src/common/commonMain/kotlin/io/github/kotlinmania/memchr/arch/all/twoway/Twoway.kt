@@ -72,7 +72,7 @@ public open class Finder(
      * a PR that just exposes `Pre` and friends. Exporting this routine will
      * require API design.
      */
-    public open fun findWithPrefilter(pre: Pre?, haystack: List<UByte>, needle: List<UByte>): Int? {
+    internal open fun findWithPrefilter(pre: Pre?, haystack: List<UByte>, needle: List<UByte>): Int? {
         val h = haystack.normalizeUByteList()
         val n = needle.normalizeUByteList()
         return when (val matchVal = this.value.shift) {
@@ -92,7 +92,7 @@ public open class Finder(
     // its disabled, we explicitly inline each search implementation based on
     // whether a prefilter will be used or not. The decision on which to use
     // is made in the parent meta searcher.
-    public open fun findSmallImp(pre: Pre?, haystack: List<UByte>, needle: List<UByte>, period: Int): Int? {
+    internal open fun findSmallImp(pre: Pre?, haystack: List<UByte>, needle: List<UByte>, period: Int): Int? {
         var pos = 0
         var shift = 0
         val lastBytePos =
@@ -143,7 +143,7 @@ public open class Finder(
         return null
     }
 
-    public open fun findLargeImp(pre: Pre?, haystack: List<UByte>, needle: List<UByte>, shift: Int): Int? {
+    internal open fun findLargeImp(pre: Pre?, haystack: List<UByte>, needle: List<UByte>, shift: Int): Int? {
         var pos = 0
         val lastBytePos =
             if (needle.isEmpty()) {

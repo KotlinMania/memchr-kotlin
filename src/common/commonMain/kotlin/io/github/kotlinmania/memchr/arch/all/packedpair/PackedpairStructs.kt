@@ -25,10 +25,10 @@ import io.github.kotlinmania.rustlang.core.num.rustCheckedSub
  * "packed pair" prefilter, but this can be a useful fallback when the
  * architecture independent routines are unavailable.
  */
-public open class Finder(
-    public var pair: Pair,
-    public var byte1: UByte,
-    public var byte2: UByte,
+public open class Finder internal constructor(
+    internal var pair: Pair,
+    internal var byte1: UByte,
+    internal var byte2: UByte,
 ) {
     public open fun clone(): Finder = Finder(pair, byte1, byte2)
 
@@ -165,9 +165,9 @@ public open class Finder(
  * the pair and not equal, it follows that a pair can only be constructed for
  * needles with length at least 2.
  */
-public open class Pair(
-    public var index1: UByte,
-    public var index2: UByte,
+public open class Pair internal constructor(
+    internal var index1: UByte,
+    internal var index2: UByte,
 ) {
     public open fun clone(): Pair = Pair(index1, index2)
 
@@ -228,7 +228,7 @@ public open class Pair(
          * If a pair could not be created (for example, if the needle is too
          * short), then `None` is returned.
          */
-        public fun <R : HeuristicFrequencyRank> withRanker(needle: List<UByte>, ranker: R): Pair? {
+        public fun withRanker(needle: List<UByte>, ranker: HeuristicFrequencyRank): Pair? {
             val n = needle.normalizeUByteList()
             if (n.size <= 1) {
                 return null

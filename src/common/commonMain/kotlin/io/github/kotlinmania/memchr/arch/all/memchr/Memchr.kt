@@ -315,11 +315,11 @@ public open class One(
  * * `a` refers to the scope of the underlying [One] searcher.
  * * `h` refers to the scope of the haystack being searched.
  */
-public open class OneIter(
+public open class OneIter internal constructor(
     /**
      * The underlying memchr searcher.
      */
-    public var searcher: One,
+    internal var searcher: One,
     /**
      * Generic iterator implementation.
      */
@@ -363,8 +363,8 @@ public open class OneIter(
     public open fun rev(): OneIterRev = OneIterRev(this)
 }
 
-internal open class OneIterRev(
-    public var inner: OneIter,
+public open class OneIterRev internal constructor(
+    internal var inner: OneIter,
 ) : Iterable<Int> {
     override fun iterator(): Iterator<Int> = object : AbstractIterator<Int>() {
         override fun computeNext() {
@@ -608,11 +608,11 @@ public open class Two(
  * * `a` refers to the scope of the underlying [Two] searcher.
  * * `h` refers to the scope of the haystack being searched.
  */
-public open class TwoIter(
+public open class TwoIter internal constructor(
     /**
      * The underlying memchr searcher.
      */
-    public var searcher: Two,
+    internal var searcher: Two,
     /**
      * Generic iterator implementation.
      */
@@ -648,8 +648,8 @@ public open class TwoIter(
     public open fun rev(): TwoIterRev = TwoIterRev(this)
 }
 
-internal open class TwoIterRev(
-    public var inner: TwoIter,
+public open class TwoIterRev internal constructor(
+    internal var inner: TwoIter,
 ) : Iterable<Int> {
     override fun iterator(): Iterator<Int> = object : AbstractIterator<Int>() {
         override fun computeNext() {
@@ -903,11 +903,11 @@ public open class Three(
  * * `a` refers to the scope of the underlying [Three] searcher.
  * * `h` refers to the scope of the haystack being searched.
  */
-public open class ThreeIter(
+public open class ThreeIter internal constructor(
     /**
      * The underlying memchr searcher.
      */
-    public var searcher: Three,
+    internal var searcher: Three,
     /**
      * Generic iterator implementation.
      */
@@ -943,8 +943,8 @@ public open class ThreeIter(
     public open fun rev(): ThreeIterRev = ThreeIterRev(this)
 }
 
-internal open class ThreeIterRev(
-    public var inner: ThreeIter,
+public open class ThreeIterRev internal constructor(
+    internal var inner: ThreeIter,
 ) : Iterable<Int> {
     override fun iterator(): Iterator<Int> = object : AbstractIterator<Int>() {
         override fun computeNext() {
