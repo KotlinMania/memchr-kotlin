@@ -980,7 +980,7 @@ public fun hasZeroByte(x: Int): Boolean {
     // bit."
     val LO: Int = splat(0x01u)
     val HI: Int = splat(0x80u)
-    return ((x - (LO.toInt())) and x.inv() and HI) != 0
+    return ((x - LO) and x.inv() and HI) != 0
 }
 
 /**
