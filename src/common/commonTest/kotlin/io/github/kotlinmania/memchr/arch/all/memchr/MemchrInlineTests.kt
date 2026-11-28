@@ -53,42 +53,50 @@ public class MemchrInlineTests {
 
     @kotlin.test.Test
     public fun forwardTwo() {
-        Runner.new(2).forwardIter(closure@{ haystack, needles ->
-            val n1 = needles.getOrNull(0) ?: return@closure null
-            val n2 = needles.getOrNull(1) ?: return@closure null
-            Two.new(n1, n2).iter(haystack).toList()
-        })
+        Runner.new(2).forwardIter(
+            closure@{ haystack, needles ->
+                val n1 = needles.getOrNull(0) ?: return@closure null
+                val n2 = needles.getOrNull(1) ?: return@closure null
+                Two.new(n1, n2).iter(haystack).toList()
+            },
+        )
     }
 
     @kotlin.test.Test
     public fun reverseTwo() {
-        Runner.new(2).reverseIter(closure1@{ haystack, needles ->
-            val n1 = needles.getOrNull(0) ?: return@closure1 null
-            val n2 = needles.getOrNull(1) ?: return@closure1 null
-            val revIter = Two.new(n1, n2).iter(haystack).rev()
-            revIter.toList()
-        })
+        Runner.new(2).reverseIter(
+            closure1@{ haystack, needles ->
+                val n1 = needles.getOrNull(0) ?: return@closure1 null
+                val n2 = needles.getOrNull(1) ?: return@closure1 null
+                val revIter = Two.new(n1, n2).iter(haystack).rev()
+                revIter.toList()
+            },
+        )
     }
 
     @kotlin.test.Test
     public fun forwardThree() {
-        Runner.new(3).forwardIter(closure2@{ haystack, needles ->
-            val n1 = needles.getOrNull(0) ?: return@closure2 null
-            val n2 = needles.getOrNull(1) ?: return@closure2 null
-            val n3 = needles.getOrNull(2) ?: return@closure2 null
-            Three.new(n1, n2, n3).iter(haystack).toList()
-        })
+        Runner.new(3).forwardIter(
+            closure2@{ haystack, needles ->
+                val n1 = needles.getOrNull(0) ?: return@closure2 null
+                val n2 = needles.getOrNull(1) ?: return@closure2 null
+                val n3 = needles.getOrNull(2) ?: return@closure2 null
+                Three.new(n1, n2, n3).iter(haystack).toList()
+            },
+        )
     }
 
     @kotlin.test.Test
     public fun reverseThree() {
-        Runner.new(3).reverseIter(closure3@{ haystack, needles ->
-            val n1 = needles.getOrNull(0) ?: return@closure3 null
-            val n2 = needles.getOrNull(1) ?: return@closure3 null
-            val n3 = needles.getOrNull(2) ?: return@closure3 null
-            val revIter = Three.new(n1, n2, n3).iter(haystack).rev()
-            revIter.toList()
-        })
+        Runner.new(3).reverseIter(
+            closure3@{ haystack, needles ->
+                val n1 = needles.getOrNull(0) ?: return@closure3 null
+                val n2 = needles.getOrNull(1) ?: return@closure3 null
+                val n3 = needles.getOrNull(2) ?: return@closure3 null
+                val revIter = Three.new(n1, n2, n3).iter(haystack).rev()
+                revIter.toList()
+            },
+        )
     }
 
     // This was found by quickcheck in the course of refactoring this crate

@@ -323,14 +323,15 @@ public open class OneIter internal constructor(
      */
     internal var it: Iter,
 ) : Iterable<Int> {
-    override fun iterator(): Iterator<Int> = object : AbstractIterator<Int>() {
-        override fun computeNext() {
-            when (val v = this@OneIter.next()) {
-                null -> done()
-                else -> setNext(v)
+    override fun iterator(): Iterator<Int> =
+        object : AbstractIterator<Int>() {
+            override fun computeNext() {
+                when (val v = this@OneIter.next()) {
+                    null -> done()
+                    else -> setNext(v)
+                }
             }
         }
-    }
 
     public open fun clone(): OneIter = OneIter(searcher, it)
 
@@ -341,13 +342,12 @@ public open class OneIter internal constructor(
         return this.it.next({ s, e -> this.searcher.findRaw(s, e) })
     }
 
-    public open fun count(): Int {
-        return this.it.count({ s, e ->
+    public open fun count(): Int =
+        this.it.count({ s, e ->
             // SAFETY: We rely on our generic iterator to return valid start
             // and end pointers.
             this.searcher.countRaw(s, e)
         })
-    }
 
     public open fun sizeHint(): SizeHint = this.it.sizeHint()
 
@@ -364,14 +364,15 @@ public open class OneIter internal constructor(
 public open class OneIterRev internal constructor(
     internal var inner: OneIter,
 ) : Iterable<Int> {
-    override fun iterator(): Iterator<Int> = object : AbstractIterator<Int>() {
-        override fun computeNext() {
-            when (val v = this@OneIterRev.next()) {
-                null -> done()
-                else -> setNext(v)
+    override fun iterator(): Iterator<Int> =
+        object : AbstractIterator<Int>() {
+            override fun computeNext() {
+                when (val v = this@OneIterRev.next()) {
+                    null -> done()
+                    else -> setNext(v)
+                }
             }
         }
-    }
 
     public open fun clone(): OneIterRev = OneIterRev(inner.clone())
 
@@ -616,14 +617,15 @@ public open class TwoIter internal constructor(
      */
     internal var it: Iter,
 ) : Iterable<Int> {
-    override fun iterator(): Iterator<Int> = object : AbstractIterator<Int>() {
-        override fun computeNext() {
-            when (val v = this@TwoIter.next()) {
-                null -> done()
-                else -> setNext(v)
+    override fun iterator(): Iterator<Int> =
+        object : AbstractIterator<Int>() {
+            override fun computeNext() {
+                when (val v = this@TwoIter.next()) {
+                    null -> done()
+                    else -> setNext(v)
+                }
             }
         }
-    }
 
     public open fun clone(): TwoIter = TwoIter(searcher, it)
 
@@ -649,14 +651,15 @@ public open class TwoIter internal constructor(
 public open class TwoIterRev internal constructor(
     internal var inner: TwoIter,
 ) : Iterable<Int> {
-    override fun iterator(): Iterator<Int> = object : AbstractIterator<Int>() {
-        override fun computeNext() {
-            when (val v = this@TwoIterRev.next()) {
-                null -> done()
-                else -> setNext(v)
+    override fun iterator(): Iterator<Int> =
+        object : AbstractIterator<Int>() {
+            override fun computeNext() {
+                when (val v = this@TwoIterRev.next()) {
+                    null -> done()
+                    else -> setNext(v)
+                }
             }
         }
-    }
 
     public open fun clone(): TwoIterRev = TwoIterRev(inner.clone())
 
@@ -911,14 +914,15 @@ public open class ThreeIter internal constructor(
      */
     internal var it: Iter,
 ) : Iterable<Int> {
-    override fun iterator(): Iterator<Int> = object : AbstractIterator<Int>() {
-        override fun computeNext() {
-            when (val v = this@ThreeIter.next()) {
-                null -> done()
-                else -> setNext(v)
+    override fun iterator(): Iterator<Int> =
+        object : AbstractIterator<Int>() {
+            override fun computeNext() {
+                when (val v = this@ThreeIter.next()) {
+                    null -> done()
+                    else -> setNext(v)
+                }
             }
         }
-    }
 
     public open fun clone(): ThreeIter = ThreeIter(searcher, it)
 
@@ -944,14 +948,15 @@ public open class ThreeIter internal constructor(
 public open class ThreeIterRev internal constructor(
     internal var inner: ThreeIter,
 ) : Iterable<Int> {
-    override fun iterator(): Iterator<Int> = object : AbstractIterator<Int>() {
-        override fun computeNext() {
-            when (val v = this@ThreeIterRev.next()) {
-                null -> done()
-                else -> setNext(v)
+    override fun iterator(): Iterator<Int> =
+        object : AbstractIterator<Int>() {
+            override fun computeNext() {
+                when (val v = this@ThreeIterRev.next()) {
+                    null -> done()
+                    else -> setNext(v)
+                }
             }
         }
-    }
 
     public open fun clone(): ThreeIterRev = ThreeIterRev(inner.clone())
 

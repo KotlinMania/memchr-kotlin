@@ -95,7 +95,9 @@ public fun find(haystack: List<UByte>, needle: List<UByte>): Int? {
     val h = haystack.normalizeUByteList()
     val n = needle.normalizeUByteList()
     return if (h.size < 64) {
-        io.github.kotlinmania.memchr.arch.all.rabinkarp.Finder.new(n).find(h, n)
+        io.github.kotlinmania.memchr.arch.all.rabinkarp.Finder
+            .new(n)
+            .find(h, n)
     } else {
         Finder.new(n).find(h)
     }
@@ -135,7 +137,9 @@ public fun rfind(haystack: List<UByte>, needle: List<UByte>): Int? {
     val h = haystack.normalizeUByteList()
     val n = needle.normalizeUByteList()
     return if (h.size < 64) {
-        io.github.kotlinmania.memchr.arch.all.rabinkarp.FinderRev.new(n).rfind(h, n)
+        io.github.kotlinmania.memchr.arch.all.rabinkarp.FinderRev
+            .new(n)
+            .rfind(h, n)
     } else {
         FinderRev.new(n).rfind(h)
     }

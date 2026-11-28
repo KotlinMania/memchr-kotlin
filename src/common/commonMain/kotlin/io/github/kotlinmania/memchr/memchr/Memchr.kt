@@ -258,14 +258,15 @@ public open class Memchr internal constructor(
     internal var needle1: UByte,
     internal var it: Iter,
 ) : Iterable<Int> {
-    override fun iterator(): Iterator<Int> = object : AbstractIterator<Int>() {
-        override fun computeNext() {
-            when (val v = this@Memchr.next()) {
-                null -> done()
-                else -> setNext(v)
+    override fun iterator(): Iterator<Int> =
+        object : AbstractIterator<Int>() {
+            override fun computeNext() {
+                when (val v = this@Memchr.next()) {
+                    null -> done()
+                    else -> setNext(v)
+                }
             }
         }
-    }
 
     public open fun clone(): Memchr = Memchr(needle1, it)
 
@@ -276,13 +277,12 @@ public open class Memchr internal constructor(
         return this.it.next({ s, e -> memchrRaw(this.needle1, s, e) })
     }
 
-    public open fun count(): Int {
-        return this.it.count({ s, e ->
+    public open fun count(): Int =
+        this.it.count({ s, e ->
             // SAFETY: We rely on our generic iterator to return valid start
             // and end pointers.
             countRaw(this.needle1, s, e)
         })
-    }
 
     public open fun sizeHint(): SizeHint = this.it.sizeHint()
 
@@ -310,14 +310,15 @@ public open class Memchr internal constructor(
 public open class MemchrRev internal constructor(
     internal var inner: Memchr,
 ) : Iterable<Int> {
-    override fun iterator(): Iterator<Int> = object : AbstractIterator<Int>() {
-        override fun computeNext() {
-            when (val v = this@MemchrRev.next()) {
-                null -> done()
-                else -> setNext(v)
+    override fun iterator(): Iterator<Int> =
+        object : AbstractIterator<Int>() {
+            override fun computeNext() {
+                when (val v = this@MemchrRev.next()) {
+                    null -> done()
+                    else -> setNext(v)
+                }
             }
         }
-    }
 
     public open fun clone(): MemchrRev = MemchrRev(inner.clone())
 
@@ -347,14 +348,15 @@ public open class Memchr2 internal constructor(
     internal var needle2: UByte,
     internal var it: Iter,
 ) : Iterable<Int> {
-    override fun iterator(): Iterator<Int> = object : AbstractIterator<Int>() {
-        override fun computeNext() {
-            when (val v = this@Memchr2.next()) {
-                null -> done()
-                else -> setNext(v)
+    override fun iterator(): Iterator<Int> =
+        object : AbstractIterator<Int>() {
+            override fun computeNext() {
+                when (val v = this@Memchr2.next()) {
+                    null -> done()
+                    else -> setNext(v)
+                }
             }
         }
-    }
 
     public open fun clone(): Memchr2 = Memchr2(needle1, needle2, it)
 
@@ -393,14 +395,15 @@ public open class Memchr2 internal constructor(
 public open class Memchr2Rev internal constructor(
     internal var inner: Memchr2,
 ) : Iterable<Int> {
-    override fun iterator(): Iterator<Int> = object : AbstractIterator<Int>() {
-        override fun computeNext() {
-            when (val v = this@Memchr2Rev.next()) {
-                null -> done()
-                else -> setNext(v)
+    override fun iterator(): Iterator<Int> =
+        object : AbstractIterator<Int>() {
+            override fun computeNext() {
+                when (val v = this@Memchr2Rev.next()) {
+                    null -> done()
+                    else -> setNext(v)
+                }
             }
         }
-    }
 
     public open fun clone(): Memchr2Rev = Memchr2Rev(inner.clone())
 
@@ -431,14 +434,15 @@ public open class Memchr3 internal constructor(
     internal var needle3: UByte,
     internal var it: Iter,
 ) : Iterable<Int> {
-    override fun iterator(): Iterator<Int> = object : AbstractIterator<Int>() {
-        override fun computeNext() {
-            when (val v = this@Memchr3.next()) {
-                null -> done()
-                else -> setNext(v)
+    override fun iterator(): Iterator<Int> =
+        object : AbstractIterator<Int>() {
+            override fun computeNext() {
+                when (val v = this@Memchr3.next()) {
+                    null -> done()
+                    else -> setNext(v)
+                }
             }
         }
-    }
 
     public open fun clone(): Memchr3 = Memchr3(needle1, needle2, needle3, it)
 
@@ -479,14 +483,15 @@ public open class Memchr3 internal constructor(
 public open class Memchr3Rev internal constructor(
     internal var inner: Memchr3,
 ) : Iterable<Int> {
-    override fun iterator(): Iterator<Int> = object : AbstractIterator<Int>() {
-        override fun computeNext() {
-            when (val v = this@Memchr3Rev.next()) {
-                null -> done()
-                else -> setNext(v)
+    override fun iterator(): Iterator<Int> =
+        object : AbstractIterator<Int>() {
+            override fun computeNext() {
+                when (val v = this@Memchr3Rev.next()) {
+                    null -> done()
+                    else -> setNext(v)
+                }
             }
         }
-    }
 
     public open fun clone(): Memchr3Rev = Memchr3Rev(inner.clone())
 

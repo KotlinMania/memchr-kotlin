@@ -64,8 +64,12 @@ internal open class CowBytes(
 // Holder<[u8]> for our use case, which is 1/3 smaller than the Vec<u8> that
 // a Cow<[u8]> would use.
 internal sealed class Imp {
-    internal data class Borrowed(internal var value: List<UByte>) : Imp()
-    internal data class Owned(internal var value: List<UByte>) : Imp()
+    internal data class Borrowed(
+        internal var value: List<UByte>,
+    ) : Imp()
+    internal data class Owned(
+        internal var value: List<UByte>,
+    ) : Imp()
 
     internal open fun asSlice(): List<UByte> =
         when (this) {

@@ -54,7 +54,9 @@ public open class Finder internal constructor(
             // match is impossible.
             val aligned11 =
                 when (val matchVal = rustCheckedSub(found, index1)) {
-                    null -> { continue }
+                    null -> {
+                        continue
+                    }
                     else -> {
                         val aligned1 = matchVal
                         aligned1
@@ -64,7 +66,9 @@ public open class Finder internal constructor(
             // means that a match is impossible.
             val aligned2 =
                 when (val matchVal1 = rustCheckedAdd(aligned11, index2)) {
-                    null -> { continue }
+                    null -> {
+                        continue
+                    }
                     else -> {
                         val alignedIndex2 = matchVal1
                         alignedIndex2

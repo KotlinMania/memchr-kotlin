@@ -6,10 +6,10 @@ import io.github.kotlinmania.memchr.add
 import io.github.kotlinmania.memchr.ext.asUsize
 import io.github.kotlinmania.memchr.ext.distance
 import io.github.kotlinmania.memchr.toSinglePtrRange
-import io.github.kotlinmania.memchr.withSlicePtrRange
 import io.github.kotlinmania.memchr.vector.MoveMask
 import io.github.kotlinmania.memchr.vector.Vector
 import io.github.kotlinmania.memchr.vector.VectorSpec
+import io.github.kotlinmania.memchr.withSlicePtrRange
 import io.github.kotlinmania.rustlang.core.mem.PrimitiveLayouts
 import io.github.kotlinmania.rustlang.core.mem.TypeLayout
 import io.github.kotlinmania.rustlang.core.mem.alignUpBytes
@@ -285,7 +285,11 @@ internal open class One<V : Vector<V, M>, M : MoveMask<M>>(
         while (((cur).rawAddress.toULong() <= (ConstPtr((end).rawAddress - ((vector.bytes).toLong() * (PrimitiveLayouts.U8).strideBytes))).rawAddress.toULong())) {
             check(end.distance(cur) >= vector.bytes)
             val chunk = vector.loadUnaligned(cur)
-            count += this.v1.cmpeq(chunk).movemask().countOnes()
+            count +=
+                this.v1
+                    .cmpeq(chunk)
+                    .movemask()
+                    .countOnes()
             cur = ConstPtr((cur).rawAddress + ((vector.bytes).toLong() * (PrimitiveLayouts.U8).strideBytes))
         }
         // And finally count any leftovers that weren't caught above.
@@ -1075,12 +1079,13 @@ internal open class Iter internal constructor(
             start: ConstPtr,
             end: ConstPtr,
             haystack: Unit,
-        ): Iter = Iter(
-            originalStartCtorArg = originalStart,
-            startCtorArg = start,
-            endCtorArg = end,
-            haystack = haystack,
-        )
+        ): Iter =
+            Iter(
+                originalStartCtorArg = originalStart,
+                startCtorArg = start,
+                endCtorArg = end,
+                haystack = haystack,
+            )
 
         /**
          * Create a new generic memchr iterator.

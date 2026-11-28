@@ -28,7 +28,9 @@ public open class Runner(
             for (t in seed.generate()) {
                 val results1 =
                     when (val matchVal = test(t.haystack.encodeToByteArray().map { it.toUByte() }, t.needles)) {
-                        null -> { continue }
+                        null -> {
+                            continue
+                        }
                         else -> {
                             val results = matchVal
                             results
@@ -54,7 +56,9 @@ public open class Runner(
             for (t in seed.generate()) {
                 val results1 =
                     when (val matchVal = test(t.haystack.encodeToByteArray().map { it.toUByte() }, t.needles)) {
-                        null -> { continue }
+                        null -> {
+                            continue
+                        }
                         else -> {
                             val results = matchVal
                             results
@@ -79,7 +83,9 @@ public open class Runner(
             for (t in seed.generate()) {
                 val got1 =
                     when (val matchVal = test(t.haystack.encodeToByteArray().map { it.toUByte() }, t.needles)) {
-                        null -> { continue }
+                        null -> {
+                            continue
+                        }
                         else -> {
                             val got = matchVal
                             got
@@ -97,17 +103,19 @@ public open class Runner(
      * If the function returns `None`, then it is skipped.
      */
     public open fun forwardOneshot(test: (List<UByte>, List<UByte>) -> Int?) {
-        this.forwardIter(closure@{ haystack, needles ->
-            if (needles.size < this@Runner.needleLen) return@closure null
-            var start = 0
-            val results = mutableListOf<Int>()
-            while (true) {
-                val i = test(haystack.subList(start, haystack.size), needles) ?: break
-                results.add(start + i)
-                start += i + 1
-            }
-            results
-        })
+        this.forwardIter(
+            closure@{ haystack, needles ->
+                if (needles.size < this@Runner.needleLen) return@closure null
+                var start = 0
+                val results = mutableListOf<Int>()
+                while (true) {
+                    val i = test(haystack.subList(start, haystack.size), needles) ?: break
+                    results.add(start + i)
+                    start += i + 1
+                }
+                results
+            },
+        )
     }
 
     /**
@@ -117,17 +125,19 @@ public open class Runner(
      * If the function returns `None`, then it is skipped.
      */
     public open fun reverseOneshot(test: (List<UByte>, List<UByte>) -> Int?) {
-        this.reverseIter(closure1@{ haystack, needles ->
-            if (needles.size < this@Runner.needleLen) return@closure1 null
-            var end = haystack.size
-            val results = mutableListOf<Int>()
-            while (true) {
-                val i = test(haystack.subList(0, end), needles) ?: break
-                results.add(i)
-                end = i
-            }
-            results
-        })
+        this.reverseIter(
+            closure1@{ haystack, needles ->
+                if (needles.size < this@Runner.needleLen) return@closure1 null
+                var end = haystack.size
+                val results = mutableListOf<Int>()
+                while (true) {
+                    val i = test(haystack.subList(0, end), needles) ?: break
+                    results.add(i)
+                    end = i
+                }
+                results
+            },
+        )
     }
 
     public companion object {
@@ -262,8 +272,9 @@ public open class Seed(
          * We lower this on Miri because otherwise running the tests would take
          * forever.
          */
-        public val EXPAND_LEN: Int = run {
-            515
-        }
+        public val EXPAND_LEN: Int =
+            run {
+                515
+            }
     }
 }

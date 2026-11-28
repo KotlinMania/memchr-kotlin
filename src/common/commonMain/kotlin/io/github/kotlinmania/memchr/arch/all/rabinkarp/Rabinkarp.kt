@@ -162,7 +162,9 @@ public open class Finder(
             val s = Finder(hash = Hash.new(), hash2pow = 1u)
             val firstByte1 =
                 when (val matchVal = n.firstOrNull()) {
-                    null -> { return s }
+                    null -> {
+                        return s
+                    }
                     else -> {
                         val firstByte = matchVal
                         firstByte
@@ -291,7 +293,9 @@ public open class FinderRev(
             val s = FinderRev(Finder(hash = Hash.new(), hash2pow = 1u))
             val lastByte1 =
                 when (val matchVal = n.lastOrNull()) {
-                    null -> { return s }
+                    null -> {
+                        return s
+                    }
                     else -> {
                         val lastByte = matchVal
                         lastByte
@@ -433,4 +437,6 @@ public open class Hash(
  *
  * Same as `arch.all.isEqualRaw`.
  */
-public fun isEqualRaw(x: ConstPtr, y: ConstPtr, n: Int): Boolean = io.github.kotlinmania.memchr.arch.all.isEqualRaw(x, y, n)
+public fun isEqualRaw(x: ConstPtr, y: ConstPtr, n: Int): Boolean =
+    io.github.kotlinmania.memchr.arch.all
+        .isEqualRaw(x, y, n)

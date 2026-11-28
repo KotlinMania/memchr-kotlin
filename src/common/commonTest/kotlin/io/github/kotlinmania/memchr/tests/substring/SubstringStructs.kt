@@ -34,7 +34,9 @@ public open class Runner(
                 for (seed in SEEDS) {
                     for (t in seed.generate()) {
                         when (val matchVal1 = fwd(t.haystack.encodeToByteArray().map { it.toUByte() }, t.needle.encodeToByteArray().map { it.toUByte() })) {
-                            null -> { continue }
+                            null -> {
+                                continue
+                            }
                             else -> {
                                 check(t.fwd == matchVal1.pos)
                             }
@@ -50,7 +52,9 @@ public open class Runner(
                 for (seed1 in SEEDS) {
                     for (t1 in seed1.generate()) {
                         when (val matchVal3 = rev(t1.haystack.encodeToByteArray().map { it.toUByte() }, t1.needle.encodeToByteArray().map { it.toUByte() })) {
-                            null -> { continue }
+                            null -> {
+                                continue
+                            }
                             else -> {
                                 check(t1.rev == matchVal3.pos)
                             }
@@ -152,24 +156,25 @@ public open class Seed(
                     this.rev?.let({ i -> pad + i })
                 }
             Test(needle = needle, haystack = haystack, fwd = fwd, rev = rev)
-        }) + (1..Seed.MAX_PAD).asSequence().map({ pad ->
-            val needle = this.needle
-            val suffix = "#".repeat(pad)
-            val haystack = "${this.haystack}$suffix"
-            val fwd =
-                if (needle.isEmpty()) {
-                    0
-                } else {
-                    this.fwd
-                }
-            val rev =
-                if (needle.isEmpty()) {
-                    haystack.length
-                } else {
-                    this.rev
-                }
-            Test(needle = needle, haystack = haystack, fwd = fwd, rev = rev)
-        })
+        }) +
+            (1..Seed.MAX_PAD).asSequence().map({ pad ->
+                val needle = this.needle
+                val suffix = "#".repeat(pad)
+                val haystack = "${this.haystack}$suffix"
+                val fwd =
+                    if (needle.isEmpty()) {
+                        0
+                    } else {
+                        this.fwd
+                    }
+                val rev =
+                    if (needle.isEmpty()) {
+                        haystack.length
+                    } else {
+                        this.rev
+                    }
+                Test(needle = needle, haystack = haystack, fwd = fwd, rev = rev)
+            })
     }
 
     public companion object {

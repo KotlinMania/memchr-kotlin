@@ -45,7 +45,9 @@ public open class Runner(
                 for (seed in SEEDS) {
                     for (t in seed.generate()) {
                         when (val matchVal1 = fwd(t.haystack, t.needle, t.index1, t.index2)) {
-                            null -> { continue }
+                            null -> {
+                                continue
+                            }
                             else -> {
                                 val result = matchVal1
                                 check(t.fwd == result)
@@ -116,7 +118,11 @@ public open class Test(
             // in the haystack at the expected position.
             if (fwd != null) {
                 val i = fwd
-                run { val dstTmp0 = haystack; val srcTmp0 = needle; for (idxTmp0 in srcTmp0.indices) dstTmp0[(i) + idxTmp0] = srcTmp0[idxTmp0] }
+                run {
+                    val dstTmp0 = haystack
+                    val srcTmp0 = needle
+                    for (idxTmp0 in srcTmp0.indices) dstTmp0[(i) + idxTmp0] = srcTmp0[idxTmp0]
+                }
             }
             // If the operations above lead to rare offsets pointing to the
             // non-first occurrence of a byte, then adjust it. This might lead
@@ -211,12 +217,14 @@ public open class Seed(
 
         // Use upstream packedpair.rs's #[cfg(miri)] limits (5 / 8) because KMP
         // List<UByte>.asPtr() marshals slices through kmAlloc/FFI linear memory.
-        public val NEEDLE_LENGTH_LIMIT: Int = run {
-            5
-        }
+        public val NEEDLE_LENGTH_LIMIT: Int =
+            run {
+                5
+            }
 
-        public val HAYSTACK_LENGTH_LIMIT: Int = run {
-            8
-        }
+        public val HAYSTACK_LENGTH_LIMIT: Int =
+            run {
+                8
+            }
     }
 }

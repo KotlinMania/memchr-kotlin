@@ -92,7 +92,11 @@ internal open class Searcher(
         }
 
     public open fun fmt(f: StringBuilder) {
-        DebugStruct(f, "Searcher").field("call", "<searcher function>").field("kind", "<searcher kind union>").field("rabinkarp", this.rabinkarp).finish()
+        DebugStruct(f, "Searcher")
+            .field("call", "<searcher function>")
+            .field("kind", "<searcher kind union>")
+            .field("rabinkarp", this.rabinkarp)
+            .finish()
     }
 
     public companion object {
@@ -113,7 +117,9 @@ internal open class Searcher(
             }
             val pair1 =
                 when (val matchVal = Pair.withRanker(needle, ranker)) {
-                    null -> { return Searcher.twoway(needle, rabinkarp, null) }
+                    null -> {
+                        return Searcher.twoway(needle, rabinkarp, null)
+                    }
                     else -> {
                         val pair = matchVal
                         pair
@@ -137,7 +143,9 @@ internal open class Searcher(
          * by the prefilter.
          */
         public fun twoway(needle: List<UByte>, rabinkarp: Finder, prestrat: Prefilter?): Searcher {
-            val finder = io.github.kotlinmania.memchr.arch.all.twoway.Finder.new(needle)
+            val finder =
+                io.github.kotlinmania.memchr.arch.all.twoway.Finder
+                    .new(needle)
             return when (prestrat) {
                 null -> {
                     val kind = SearcherKind(twoWay = finder)
@@ -303,7 +311,9 @@ internal open class SearcherRev(
                         SearcherRevKind.OneByte(needle = needle[0])
                     }
                 } else {
-                    val finder = io.github.kotlinmania.memchr.arch.all.twoway.FinderRev.new(needle)
+                    val finder =
+                        io.github.kotlinmania.memchr.arch.all.twoway.FinderRev
+                            .new(needle)
                     SearcherRevKind.TwoWay(finder = finder)
                 }
             val rabinkarp = FinderRev.new(needle)
@@ -328,8 +338,12 @@ internal open class SearcherRev(
  */
 internal sealed class SearcherRevKind {
     internal data object Empty : SearcherRevKind()
-    internal data class OneByte(internal var needle: UByte) : SearcherRevKind()
-    internal data class TwoWay(internal var finder: io.github.kotlinmania.memchr.arch.all.twoway.FinderRev) : SearcherRevKind()
+    internal data class OneByte(
+        internal var needle: UByte,
+    ) : SearcherRevKind()
+    internal data class TwoWay(
+        internal var finder: io.github.kotlinmania.memchr.arch.all.twoway.FinderRev,
+    ) : SearcherRevKind()
 }
 
 /**
@@ -364,6 +378,7 @@ public sealed class PrefilterConfig {
      * Never used a prefilter in substring search.
      */
     public data object None : PrefilterConfig()
+
     /**
      * Automatically detect whether a heuristic prefilter should be used. If
      * it is used, then heuristics will be used to dynamically disable the
@@ -468,7 +483,12 @@ internal open class Prefilter(
     }
 
     public open fun fmt(f: StringBuilder) {
-        DebugStruct(f, "Prefilter").field("call", "<prefilter function>").field("kind", "<prefilter kind union>").field("rarest_byte", this.rarestByte).field("rarest_offset", this.rarestOffset).finish()
+        DebugStruct(f, "Prefilter")
+            .field("call", "<prefilter function>")
+            .field("kind", "<prefilter kind union>")
+            .field("rarest_byte", this.rarestByte)
+            .field("rarest_offset", this.rarestOffset)
+            .finish()
     }
 
     public companion object {
@@ -490,7 +510,10 @@ internal open class Prefilter(
             return if (rarestRank > MAX_FALLBACK_RANK) {
                 null
             } else {
-                val finder = (io.github.kotlinmania.memchr.arch.all.packedpair.Finder.withPair(needle, pair.clone()) ?: return null)
+                val finder = (
+                    io.github.kotlinmania.memchr.arch.all.packedpair.Finder
+                        .withPair(needle, pair.clone()) ?: return null
+                )
                 val call = ::prefilterKindFallback
                 val kind = PrefilterKind(fallback = finder)
                 Prefilter(call = call, kind = kind, rarestByte = rarestByte, rarestOffset = rarestOffset)
@@ -572,14 +595,15 @@ internal open class PrefilterState(
         // We need to do this dance since it's technically possible for
         // `skipped` to overflow a `UInt`. (And we use a `UInt` to reduce the
         // size of a prefilter state.)
-        this.skipped = run {
-            val skipped1 = skipped.takeIf { it >= 0 }?.toUInt()
-            if (skipped1 != null) {
-                rustSaturatingAdd(this.skipped, skipped1)
-            } else {
-                UInt.MAX_VALUE
+        this.skipped =
+            run {
+                val skipped1 = skipped.takeIf { it >= 0 }?.toUInt()
+                if (skipped1 != null) {
+                    rustSaturatingAdd(this.skipped, skipped1)
+                } else {
+                    UInt.MAX_VALUE
+                }
             }
-        }
     }
 
     /**
@@ -713,6 +737,7 @@ internal fun doPackedSearch(needle: List<UByte>): Boolean {
      * a case handled by this searcher.
      */
     val MIN_LEN: Int = 2
+
     /**
      * The maximum length of a needle required for this algorithm.
      *

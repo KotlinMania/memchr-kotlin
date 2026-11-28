@@ -4,7 +4,6 @@ import io.github.kotlinmania.memchr.SizeHint
 import io.github.kotlinmania.memchr.arch.all.packedpair.DefaultFrequencyRank
 import io.github.kotlinmania.memchr.arch.all.packedpair.HeuristicFrequencyRank
 import io.github.kotlinmania.memchr.cow.CowBytes
-import io.github.kotlinmania.memchr.memmem.searcher.PrefilterConfig as Prefilter
 import io.github.kotlinmania.memchr.memmem.searcher.PrefilterState
 import io.github.kotlinmania.memchr.memmem.searcher.Searcher
 import io.github.kotlinmania.memchr.memmem.searcher.SearcherRev
@@ -12,6 +11,7 @@ import io.github.kotlinmania.memchr.normalizeUByteList
 import io.github.kotlinmania.rustlang.core.num.rustCheckedSub
 import io.github.kotlinmania.rustlang.core.num.rustSaturatingAdd
 import kotlin.math.max
+import io.github.kotlinmania.memchr.memmem.searcher.PrefilterConfig as Prefilter
 
 /**
  * An iterator over non-overlapping substring matches.
@@ -27,14 +27,15 @@ public open class FindIter internal constructor(
     internal var finder: Finder,
     internal var pos: Int,
 ) : Iterable<Int> {
-    override fun iterator(): Iterator<Int> = object : AbstractIterator<Int>() {
-        override fun computeNext() {
-            when (val v = this@FindIter.next()) {
-                null -> done()
-                else -> setNext(v)
+    override fun iterator(): Iterator<Int> =
+        object : AbstractIterator<Int>() {
+            override fun computeNext() {
+                when (val v = this@FindIter.next()) {
+                    null -> done()
+                    else -> setNext(v)
+                }
             }
         }
-    }
 
     public open fun clone(): FindIter = FindIter(haystack, prestate, finder, pos)
 
@@ -105,14 +106,15 @@ public open class FindRevIter internal constructor(
      */
     internal var pos: Int?,
 ) : Iterable<Int> {
-    override fun iterator(): Iterator<Int> = object : AbstractIterator<Int>() {
-        override fun computeNext() {
-            when (val v = this@FindRevIter.next()) {
-                null -> done()
-                else -> setNext(v)
+    override fun iterator(): Iterator<Int> =
+        object : AbstractIterator<Int>() {
+            override fun computeNext() {
+                when (val v = this@FindRevIter.next()) {
+                    null -> done()
+                    else -> setNext(v)
+                }
             }
         }
-    }
 
     public open fun clone(): FindRevIter = FindRevIter(haystack, finder, pos)
 
@@ -130,7 +132,9 @@ public open class FindRevIter internal constructor(
     public open fun next(): Int? {
         val pos1 =
             when (val matchVal = this.pos) {
-                null -> { return null }
+                null -> {
+                    return null
+                }
                 else -> {
                     val pos = matchVal
                     pos

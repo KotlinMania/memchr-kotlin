@@ -37,78 +37,94 @@ public class MemchrInlineTests {
 
     @kotlin.test.Test
     public fun forward2Iter() {
-        Runner.new(2).forwardIter(closure@{ haystack, needles ->
-            val n1 = needles.getOrNull(0) ?: return@closure null
-            val n2 = needles.getOrNull(1) ?: return@closure null
-            memchr2Iter(n1, n2, haystack).toList()
-        })
+        Runner.new(2).forwardIter(
+            closure@{ haystack, needles ->
+                val n1 = needles.getOrNull(0) ?: return@closure null
+                val n2 = needles.getOrNull(1) ?: return@closure null
+                memchr2Iter(n1, n2, haystack).toList()
+            },
+        )
     }
 
     @kotlin.test.Test
     public fun forward2Oneshot() {
-        Runner.new(2).forwardOneshot(closure1@{ haystack, needles ->
-            val n1 = needles.getOrNull(0) ?: return@closure1 null
-            val n2 = needles.getOrNull(1) ?: return@closure1 null
-            memchr2(n1, n2, haystack)
-        })
+        Runner.new(2).forwardOneshot(
+            closure1@{ haystack, needles ->
+                val n1 = needles.getOrNull(0) ?: return@closure1 null
+                val n2 = needles.getOrNull(1) ?: return@closure1 null
+                memchr2(n1, n2, haystack)
+            },
+        )
     }
 
     @kotlin.test.Test
     public fun reverse2Iter() {
-        Runner.new(2).reverseIter(closure2@{ haystack, needles ->
-            val n1 = needles.getOrNull(0) ?: return@closure2 null
-            val n2 = needles.getOrNull(1) ?: return@closure2 null
-            memrchr2Iter(n1, n2, haystack).toList()
-        })
+        Runner.new(2).reverseIter(
+            closure2@{ haystack, needles ->
+                val n1 = needles.getOrNull(0) ?: return@closure2 null
+                val n2 = needles.getOrNull(1) ?: return@closure2 null
+                memrchr2Iter(n1, n2, haystack).toList()
+            },
+        )
     }
 
     @kotlin.test.Test
     public fun reverse2Oneshot() {
-        Runner.new(2).reverseOneshot(closure3@{ haystack, needles ->
-            val n1 = needles.getOrNull(0) ?: return@closure3 null
-            val n2 = needles.getOrNull(1) ?: return@closure3 null
-            memrchr2(n1, n2, haystack)
-        })
+        Runner.new(2).reverseOneshot(
+            closure3@{ haystack, needles ->
+                val n1 = needles.getOrNull(0) ?: return@closure3 null
+                val n2 = needles.getOrNull(1) ?: return@closure3 null
+                memrchr2(n1, n2, haystack)
+            },
+        )
     }
 
     @kotlin.test.Test
     public fun forward3Iter() {
-        Runner.new(3).forwardIter(closure4@{ haystack, needles ->
-            val n1 = needles.getOrNull(0) ?: return@closure4 null
-            val n2 = needles.getOrNull(1) ?: return@closure4 null
-            val n3 = needles.getOrNull(2) ?: return@closure4 null
-            memchr3Iter(n1, n2, n3, haystack).toList()
-        })
+        Runner.new(3).forwardIter(
+            closure4@{ haystack, needles ->
+                val n1 = needles.getOrNull(0) ?: return@closure4 null
+                val n2 = needles.getOrNull(1) ?: return@closure4 null
+                val n3 = needles.getOrNull(2) ?: return@closure4 null
+                memchr3Iter(n1, n2, n3, haystack).toList()
+            },
+        )
     }
 
     @kotlin.test.Test
     public fun forward3Oneshot() {
-        Runner.new(3).forwardOneshot(closure5@{ haystack, needles ->
-            val n1 = needles.getOrNull(0) ?: return@closure5 null
-            val n2 = needles.getOrNull(1) ?: return@closure5 null
-            val n3 = needles.getOrNull(2) ?: return@closure5 null
-            memchr3(n1, n2, n3, haystack)
-        })
+        Runner.new(3).forwardOneshot(
+            closure5@{ haystack, needles ->
+                val n1 = needles.getOrNull(0) ?: return@closure5 null
+                val n2 = needles.getOrNull(1) ?: return@closure5 null
+                val n3 = needles.getOrNull(2) ?: return@closure5 null
+                memchr3(n1, n2, n3, haystack)
+            },
+        )
     }
 
     @kotlin.test.Test
     public fun reverse3Iter() {
-        Runner.new(3).reverseIter(closure6@{ haystack, needles ->
-            val n1 = needles.getOrNull(0) ?: return@closure6 null
-            val n2 = needles.getOrNull(1) ?: return@closure6 null
-            val n3 = needles.getOrNull(2) ?: return@closure6 null
-            memrchr3Iter(n1, n2, n3, haystack).toList()
-        })
+        Runner.new(3).reverseIter(
+            closure6@{ haystack, needles ->
+                val n1 = needles.getOrNull(0) ?: return@closure6 null
+                val n2 = needles.getOrNull(1) ?: return@closure6 null
+                val n3 = needles.getOrNull(2) ?: return@closure6 null
+                memrchr3Iter(n1, n2, n3, haystack).toList()
+            },
+        )
     }
 
     @kotlin.test.Test
     public fun reverse3Oneshot() {
-        Runner.new(3).reverseOneshot(closure7@{ haystack, needles ->
-            val n1 = needles.getOrNull(0) ?: return@closure7 null
-            val n2 = needles.getOrNull(1) ?: return@closure7 null
-            val n3 = needles.getOrNull(2) ?: return@closure7 null
-            memrchr3(n1, n2, n3, haystack)
-        })
+        Runner.new(3).reverseOneshot(
+            closure7@{ haystack, needles ->
+                val n1 = needles.getOrNull(0) ?: return@closure7 null
+                val n2 = needles.getOrNull(1) ?: return@closure7 null
+                val n3 = needles.getOrNull(2) ?: return@closure7 null
+                memrchr3(n1, n2, n3, haystack)
+            },
+        )
     }
 
     // Prior to memchr 2.6, the memchr iterators both implemented Send and

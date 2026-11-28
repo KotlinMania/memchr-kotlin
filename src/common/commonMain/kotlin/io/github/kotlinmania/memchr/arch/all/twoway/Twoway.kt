@@ -260,7 +260,9 @@ public open class FinderRev(
         var shift = nlen
         val firstByte1 =
             when (val matchVal = needle.firstOrNull()) {
-                null -> { return pos }
+                null -> {
+                    return pos
+                }
                 else -> {
                     val firstByte = matchVal
                     firstByte
@@ -299,7 +301,9 @@ public open class FinderRev(
         var pos = haystack.size
         val firstByte1 =
             when (val matchVal = needle.firstOrNull()) {
-                null -> { return pos }
+                null -> {
+                    return pos
+                }
                 else -> {
                     val firstByte = matchVal
                     firstByte
@@ -461,8 +465,12 @@ public open class TwoWay(
  * grok why the authors didn't pursue that path.
  */
 public sealed class Shift {
-    public data class Small(public var period: Int) : Shift()
-    public data class Large(public var shift: Int) : Shift()
+    public data class Small(
+        public var period: Int,
+    ) : Shift()
+    public data class Large(
+        public var shift: Int,
+    ) : Shift()
 
     public companion object {
         /**
@@ -654,6 +662,7 @@ public sealed class SuffixKind {
      * suffix.
      */
     public data object Minimal : SuffixKind()
+
     /**
      * Extract the largest lexicographic suffix from a string.
      *
@@ -690,6 +699,7 @@ public sealed class SuffixOrdering {
      * minimal) suffix.
      */
     public data object Accept : SuffixOrdering()
+
     /**
      * This occurs when the given candidate byte excludes the candidate suffix
      * from being better than the current maximal (or minimal) suffix. That
@@ -697,6 +707,7 @@ public sealed class SuffixOrdering {
      * should be considered.
      */
     public data object Skip : SuffixOrdering()
+
     /**
      * This occurs when no decision to accept or skip the candidate suffix
      * can be made, e.g., when corresponding bytes are equivalent. In this
