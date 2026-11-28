@@ -2,6 +2,7 @@
 package io.github.kotlinmania.memchr.tests.substring.naive
 
 import io.github.kotlinmania.memchr.tests.substring.Runner
+import io.github.kotlinmania.memchr.tests.substring.SearchAttempt
 
 // This module defines "naive" implementations of substring search.
 //
@@ -11,11 +12,11 @@ import io.github.kotlinmania.memchr.tests.substring.Runner
 public class NaiveInlineTests {
     @kotlin.test.Test
     public fun forward() {
-        Runner.new().fwd({ h, n -> find(h, n) }).run()
+        Runner.new().fwd({ h, n -> SearchAttempt(find(h, n)) }).run()
     }
 
     @kotlin.test.Test
     public fun reverse() {
-        Runner.new().rev({ h, n -> rfind(h, n) }).run()
+        Runner.new().rev({ h, n -> SearchAttempt(rfind(h, n)) }).run()
     }
 }

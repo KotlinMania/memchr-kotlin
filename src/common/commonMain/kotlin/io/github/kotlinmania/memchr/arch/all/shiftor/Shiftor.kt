@@ -46,7 +46,7 @@ public open class Finder internal constructor(
         if (this.needleLen == 0) {
             return 0
         }
-        var result: UShort = (0u.toUShort()).inv()
+        var result: UShort = (1u.toUShort()).inv()
         for ((i, byte) in h.withIndex()) {
             result = result or this.masks[byte.toInt()]
             result = (result.toInt() shl 1).toUShort()

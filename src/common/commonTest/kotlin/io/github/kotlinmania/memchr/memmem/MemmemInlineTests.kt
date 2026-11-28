@@ -1,6 +1,7 @@
 package io.github.kotlinmania.memchr.memmem
 
 import io.github.kotlinmania.memchr.tests.substring.Runner
+import io.github.kotlinmania.memchr.tests.substring.SearchAttempt
 
 // This module provides forward and reverse substring search routines.
 //
@@ -70,11 +71,11 @@ import io.github.kotlinmania.memchr.tests.substring.Runner
 public class MemmemInlineTests {
     @kotlin.test.Test
     public fun forward() {
-        Runner.new().fwd({ h, n -> Finder.new(n).find(h) }).run()
+        Runner.new().fwd({ h, n -> SearchAttempt(Finder.new(n).find(h)) }).run()
     }
 
     @kotlin.test.Test
     public fun reverse() {
-        Runner.new().rev({ h, n -> FinderRev.new(n).rfind(h) }).run()
+        Runner.new().rev({ h, n -> SearchAttempt(FinderRev.new(n).rfind(h)) }).run()
     }
 }

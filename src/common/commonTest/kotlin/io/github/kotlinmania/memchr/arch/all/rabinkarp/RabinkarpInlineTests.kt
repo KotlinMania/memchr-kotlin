@@ -2,6 +2,7 @@
 package io.github.kotlinmania.memchr.arch.all.rabinkarp
 
 import io.github.kotlinmania.memchr.tests.substring.Runner
+import io.github.kotlinmania.memchr.tests.substring.SearchAttempt
 
 // An implementation of the [Rabin-Karp substring search algorithm][rabinkarp].
 //
@@ -24,11 +25,11 @@ import io.github.kotlinmania.memchr.tests.substring.Runner
 public class RabinkarpInlineTests {
     @kotlin.test.Test
     public fun forward() {
-        Runner.new().fwd({ h, n -> Finder.new(n).find(h, n) }).run()
+        Runner.new().fwd({ h, n -> SearchAttempt(Finder.new(n).find(h, n)) }).run()
     }
 
     @kotlin.test.Test
     public fun reverse() {
-        Runner.new().rev({ h, n -> FinderRev.new(n).rfind(h, n) }).run()
+        Runner.new().rev({ h, n -> SearchAttempt(FinderRev.new(n).rfind(h, n)) }).run()
     }
 }

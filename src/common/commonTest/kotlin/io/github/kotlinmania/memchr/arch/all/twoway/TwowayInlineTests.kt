@@ -3,6 +3,7 @@ package io.github.kotlinmania.memchr.arch.all.twoway
 
 import io.github.kotlinmania.memchr.arch.all.twoway.SuffixOrdering.*
 import io.github.kotlinmania.memchr.tests.substring.Runner
+import io.github.kotlinmania.memchr.tests.substring.SearchAttempt
 
 // An implementation of the [Two-Way substring search algorithm][two-way].
 //
@@ -86,12 +87,12 @@ public fun naiveMaximalSuffixReverse(needle: List<UByte>): List<UByte> {
 public class TwowayInlineTests {
     @kotlin.test.Test
     public fun forward() {
-        Runner.new().fwd({ h, n -> Finder.new(n).find(h, n) }).run()
+        Runner.new().fwd({ h, n -> SearchAttempt(Finder.new(n).find(h, n)) }).run()
     }
 
     @kotlin.test.Test
     public fun reverse() {
-        Runner.new().rev({ h, n -> FinderRev.new(n).rfind(h, n) }).run()
+        Runner.new().rev({ h, n -> SearchAttempt(FinderRev.new(n).rfind(h, n)) }).run()
     }
 
     @kotlin.test.Test

@@ -1,5 +1,9 @@
 package io.github.kotlinmania.memchr.tests.substring
 
+public data class SearchAttempt(
+    public val pos: Int?,
+)
+
 /**
  * Runs a host of substring search tests.
  *
@@ -9,8 +13,8 @@ package io.github.kotlinmania.memchr.tests.substring
  * of the pair of bytes selected and the size of the vector used.
  */
 public open class Runner(
-    public var fwd: ((List<UByte>, List<UByte>) -> Int?)?,
-    public var rev: ((List<UByte>, List<UByte>) -> Int?)?,
+    public var fwd: ((List<UByte>, List<UByte>) -> SearchAttempt?)?,
+    public var rev: ((List<UByte>, List<UByte>) -> SearchAttempt?)?,
 ) {
     /**
      * Run all tests. This panics on the first failure.
@@ -32,8 +36,7 @@ public open class Runner(
                         when (val matchVal1 = fwd(t.haystack.encodeToByteArray().map { it.toUByte() }, t.needle.encodeToByteArray().map { it.toUByte() })) {
                             null -> { continue }
                             else -> {
-                                val result = matchVal1
-                                check(t.fwd == result)
+                                check(t.fwd == matchVal1.pos)
                             }
                         }
                     }
@@ -49,8 +52,7 @@ public open class Runner(
                         when (val matchVal3 = rev(t1.haystack.encodeToByteArray().map { it.toUByte() }, t1.needle.encodeToByteArray().map { it.toUByte() })) {
                             null -> { continue }
                             else -> {
-                                val result1 = matchVal3
-                                check(t1.rev == result1)
+                                check(t1.rev == matchVal3.pos)
                             }
                         }
                     }
@@ -69,7 +71,7 @@ public open class Runner(
      *
      * If this is not set, then forward substring search is not tested.
      */
-    public open fun fwd(search: (List<UByte>, List<UByte>) -> Int?): Runner {
+    public open fun fwd(search: (List<UByte>, List<UByte>) -> SearchAttempt?): Runner {
         this.fwd = search
         return this
     }
@@ -84,7 +86,7 @@ public open class Runner(
      *
      * If this is not set, then reverse substring search is not tested.
      */
-    public open fun rev(search: (List<UByte>, List<UByte>) -> Int?): Runner {
+    public open fun rev(search: (List<UByte>, List<UByte>) -> SearchAttempt?): Runner {
         this.rev = search
         return this
     }
