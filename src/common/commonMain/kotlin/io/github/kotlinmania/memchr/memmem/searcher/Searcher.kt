@@ -327,9 +327,9 @@ internal open class SearcherRev(
  * substring search.
  */
 internal sealed class SearcherRevKind {
-    public data object Empty : SearcherRevKind()
-    public data class OneByte(public var needle: UByte) : SearcherRevKind()
-    public data class TwoWay(public var finder: io.github.kotlinmania.memchr.arch.all.twoway.FinderRev) : SearcherRevKind()
+    internal data object Empty : SearcherRevKind()
+    internal data class OneByte(internal var needle: UByte) : SearcherRevKind()
+    internal data class TwoWay(internal var finder: io.github.kotlinmania.memchr.arch.all.twoway.FinderRev) : SearcherRevKind()
 }
 
 /**
