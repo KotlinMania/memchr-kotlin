@@ -187,7 +187,7 @@ public open class Test(
     public open fun clone(): Test = Test(haystack, needles, expected)
 
     public companion object {
-        public fun new(seed: Seed): Test = Test(haystack = seed.haystack.toString(), needles = seed.needles.toMutableList(), expected = seed.positions.toMutableList())
+        public fun new(seed: Seed): Test = Test(haystack = seed.haystack, needles = seed.needles.toMutableList(), expected = seed.positions.toMutableList())
     }
 }
 

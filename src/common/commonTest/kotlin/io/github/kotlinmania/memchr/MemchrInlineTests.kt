@@ -1,5 +1,13 @@
 package io.github.kotlinmania.memchr
 
+import io.github.kotlinmania.memchr.memchr.memchr
+import io.github.kotlinmania.memchr.memchr.memchr3Iter
+import io.github.kotlinmania.memchr.memmem.Finder
+import io.github.kotlinmania.memchr.memmem.findIter
+import kotlin.test.Test
+import kotlin.test.assertEquals
+import kotlin.test.assertNull
+
 // This library provides heavily optimized routines for string search primitives.
 //
 // # Overview
@@ -163,3 +171,39 @@ package io.github.kotlinmania.memchr
 // be needed. (This feature is somewhat of a holdover from this crate's origins.
 // Originally, this crate was literally just a safe wrapper function around the
 // `memchr` function from `libc`.)
+
+class MemchrDocTests {
+    @Test
+    fun docExampleMemchr() {
+        val haystack = "foo bar baz quuz".encodeToByteArray().asUByteArray().toList()
+        assertEquals(10, memchr(122u, haystack))
+    }
+
+    @Test
+    fun docExampleMemrchr3() {
+        val haystack = "xyzaxyzbxyzc".encodeToByteArray().asUByteArray().toList()
+        val it = memchr3Iter(97u, 98u, 99u, haystack).rev()
+        assertEquals(11, it.next())
+        assertEquals(7, it.next())
+        assertEquals(3, it.next())
+        assertNull(it.next())
+    }
+
+    @Test
+    fun docExampleMemmemFindIter() {
+        val haystack = "foo bar foo baz foo".encodeToByteArray().asUByteArray().toList()
+        val needle = "foo".encodeToByteArray().asUByteArray().toList()
+        val it = findIter(haystack, needle)
+        assertEquals(0, it.next())
+        assertEquals(8, it.next())
+        assertEquals(16, it.next())
+        assertNull(it.next())
+    }
+
+    @Test
+    fun docExampleMemmemFinder() {
+        val finder = Finder.new("foo".encodeToByteArray().asUByteArray().toList())
+        assertEquals(4, finder.find("baz foo quux".encodeToByteArray().asUByteArray().toList()))
+        assertNull(finder.find("quux baz bar".encodeToByteArray().asUByteArray().toList()))
+    }
+}
