@@ -991,5 +991,5 @@ public fun hasZeroByte(x: Int): Boolean {
  */
 public fun splat(b: UByte): Int {
     // Note: use `Int.from` once it can be used in const context.
-    return (b.toInt()) * (Int.MAX_VALUE / 255)
+    return ((b.toUInt()) * (UInt.MAX_VALUE / 255u)).toInt()
 }

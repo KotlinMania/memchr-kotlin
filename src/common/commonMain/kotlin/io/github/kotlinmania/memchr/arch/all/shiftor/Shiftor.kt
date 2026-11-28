@@ -23,9 +23,9 @@ public typealias Mask = UShort
 /**
  * A forward substring searcher using the Shift-Or algorithm.
  */
-public open class Finder(
-    public var masks: UShortArray,
-    public var needleLen: Int,
+public open class Finder internal constructor(
+    internal var masks: UShortArray,
+    internal var needleLen: Int,
 ) {
     /**
      * Return the first occurrence of the needle given to `Finder.new` in
