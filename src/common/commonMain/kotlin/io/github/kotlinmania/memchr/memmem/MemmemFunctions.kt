@@ -1,6 +1,6 @@
 package io.github.kotlinmania.memchr.memmem
 
-import io.github.kotlinmania.memchr.arch.all.normalizeUByteList
+import io.github.kotlinmania.memchr.normalizeUByteList
 
 /**
  * Returns an iterator over all non-overlapping occurrences of a substring in
@@ -30,7 +30,7 @@ import io.github.kotlinmania.memchr.arch.all.normalizeUByteList
  * check(null == it.next())
  * ```
  */
-public fun findIter(haystack: List<UByte>, needle: List<UByte>): FindIter = FindIter.new(haystack, Finder.new(needle))
+public fun findIter(haystack: List<UByte>, needle: List<UByte>): FindIter = FindIter.new(haystack.normalizeUByteList(), Finder.new(needle.normalizeUByteList()))
 
 /**
  * Returns a reverse iterator over all non-overlapping occurrences of a
@@ -60,7 +60,7 @@ public fun findIter(haystack: List<UByte>, needle: List<UByte>): FindIter = Find
  * check(null == it.next())
  * ```
  */
-public fun rfindIter(haystack: List<UByte>, needle: List<UByte>): FindRevIter = FindRevIter.new(haystack, FinderRev.new(needle))
+public fun rfindIter(haystack: List<UByte>, needle: List<UByte>): FindRevIter = FindRevIter.new(haystack.normalizeUByteList(), FinderRev.new(needle.normalizeUByteList()))
 
 /**
  * Returns the index of the first occurrence of the given needle.

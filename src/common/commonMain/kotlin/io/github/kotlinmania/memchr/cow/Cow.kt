@@ -1,8 +1,6 @@
 // port-lint: source cow.rs
 package io.github.kotlinmania.memchr.cow
 
-import io.github.kotlinmania.memchr.arch.all.normalizeUByteList
-
 /**
  * A specialized copy-on-write byte string.
  *
@@ -12,16 +10,24 @@ import io.github.kotlinmania.memchr.arch.all.normalizeUByteList
  * variant available. We can't just use a plain Cow because Cow is not in
  * core.
  */
-public class CowBytes(
-    public var value: Imp,
+internal open class CowBytes(
+    internal var value: Imp,
 ) {
-    public fun deref(): List<UByte> = this.asSlice()
+    internal var field0: Imp
+        get() = value
+        set(v) {
+            value = v
+        }
+
+    internal open fun clone(): CowBytes = CowBytes(value)
+
+    internal open fun deref(): List<UByte> = this.asSlice()
 
     /**
      * Return a borrowed byte string, regardless of whether this is an owned
      * or borrowed byte string internally.
      */
-    internal fun asSlice(): List<UByte> = this.value.asSlice()
+    internal open fun asSlice(): List<UByte> = this.value.asSlice()
 
     /**
      * Return an owned version of this copy-on-write byte string.
@@ -29,33 +35,39 @@ public class CowBytes(
      * If this is already an owned byte string internally, then this is a
      * no-op. Otherwise, the internal byte string is copied.
      */
-    internal fun intoOwned(): CowBytes =
+    internal open fun intoOwned(): CowBytes =
         when (val matchVal = this.value) {
-            is Imp.Borrowed -> CowBytes.newOwned(matchVal.value.toList())
-            is Imp.Owned -> CowBytes.newOwned(matchVal.value)
+            is Imp.Borrowed -> {
+                val (b) = matchVal
+                CowBytes.newOwned(b.toList())
+            }
+            is Imp.Owned -> {
+                val (b1) = matchVal
+                CowBytes.newOwned(b1.toList())
+            }
         }
 
-    public companion object {
+    internal companion object {
         /**
          * Create a new borrowed CowBytes.
          */
-        internal fun new(bytes: List<UByte>): CowBytes = CowBytes(Imp.new(bytes.normalizeUByteList()))
+        internal fun new(bytes: List<UByte>): CowBytes = CowBytes(Imp.new(bytes))
 
         /**
          * Create a new owned CowBytes.
          */
-        internal fun newOwned(bytes: List<UByte>): CowBytes = CowBytes(Imp.Owned(bytes.normalizeUByteList()))
+        internal fun newOwned(bytes: List<UByte>): CowBytes = CowBytes(Imp.Owned(bytes))
     }
 }
 
 // N.B. We don't use alloc.borrow.Cow here since we can get away with a
 // Holder<[u8]> for our use case, which is 1/3 smaller than the Vec<u8> that
 // a Cow<[u8]> would use.
-public sealed class Imp {
-    public data class Borrowed(public var value: List<UByte>) : Imp()
-    public data class Owned(public var value: List<UByte>) : Imp()
+internal sealed class Imp {
+    internal data class Borrowed(internal var value: List<UByte>) : Imp()
+    internal data class Owned(internal var value: List<UByte>) : Imp()
 
-    public fun asSlice(): List<UByte> =
+    internal open fun asSlice(): List<UByte> =
         when (this) {
             is Imp.Owned -> {
                 val (x) = this
@@ -67,7 +79,7 @@ public sealed class Imp {
             }
         }
 
-    public companion object {
-        public fun new(bytes: List<UByte>): Imp = Imp.Borrowed(bytes.normalizeUByteList())
+    internal companion object {
+        internal fun new(bytes: List<UByte>): Imp = Imp.Borrowed(bytes)
     }
 }
