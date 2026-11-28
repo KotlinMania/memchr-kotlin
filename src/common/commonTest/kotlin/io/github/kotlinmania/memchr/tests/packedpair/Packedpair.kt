@@ -209,12 +209,14 @@ public open class Seed(
                 }
             }
 
+        // Use upstream packedpair.rs's #[cfg(miri)] limits (5 / 8) because KMP
+        // List<UByte>.asPtr() marshals slices through kmAlloc/FFI linear memory.
         public val NEEDLE_LENGTH_LIMIT: Int = run {
-            33
+            5
         }
 
         public val HAYSTACK_LENGTH_LIMIT: Int = run {
-            65
+            8
         }
     }
 }
